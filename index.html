@@ -3,621 +3,300 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PRO JOURNEY | Football Career</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pro Journey V3</title>
 <style>
-:root{
---gold:#e5b84b;
---gold2:#ffdc79;
---black:#08090b;
---panel:#121419;
---panel2:#1b1d23;
---border:#37312a;
---white:#f4f4f4;
---muted:#a6a6a6;
---green:#4ee49a;
---red:#ff6464;
-}
 *{box-sizing:border-box}
-body{
-margin:0;background:var(--black);color:var(--white);
-font-family:Arial,Helvetica,sans-serif
-}
-header{
-background:linear-gradient(120deg,#08090b,#272016,#08090b);
-border-bottom:2px solid var(--gold);
-padding:22px;text-align:center
-}
-header h1{
-margin:0;color:var(--gold2);font-size:30px;
-letter-spacing:3px
-}
-header p{color:#aaa;margin:7px 0 0}
-main{max-width:1100px;margin:auto;padding:14px}
-.card{
-background:var(--panel);border:1px solid var(--border);
-border-radius:13px;padding:17px;margin-bottom:14px
-}
+:root{--gold:#e6bd54;--black:#08090b;--panel:#14161b;--line:#373124;--muted:#a9a9a9}
+body{margin:0;background:var(--black);color:#eee;font-family:Arial,sans-serif}
+header{background:linear-gradient(120deg,#08090b,#302516,#08090b);padding:23px;text-align:center;border-bottom:2px solid var(--gold)}
+header h1{margin:0;color:var(--gold);letter-spacing:4px;font-size:30px}
+header p{color:#aaa;margin:7px}
+main{max-width:1050px;margin:auto;padding:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
 h2{color:var(--gold);margin-top:0}
-h3{color:var(--gold2)}
-button,input,select{
-padding:12px;border-radius:8px;margin:4px;
-font-size:14px
-}
-button{
-background:var(--gold);color:#111;border:0;
-font-weight:bold;cursor:pointer
-}
-button:hover{background:var(--gold2)}
-.secondary{background:#303239;color:white}
-.danger{background:#7e2929;color:white}
-input,select{
-background:#090a0d;color:white;
-border:1px solid #46413a;width:auto;max-width:100%
-}
-nav{
-display:flex;overflow-x:auto;gap:5px;margin-bottom:15px
-}
+h3{color:#f4d67d}
+button,input,select{padding:12px;border-radius:7px;margin:4px;font-size:14px}
+button{background:var(--gold);color:#100e08;border:0;font-weight:bold;cursor:pointer}
+button:hover{background:#ffdc78}
+.secondary{background:#303238;color:white}
+input,select{background:#08090b;color:white;border:1px solid #494333;max-width:100%}
+nav{display:flex;gap:5px;overflow-x:auto;margin-bottom:14px}
 nav button{flex:1;white-space:nowrap}
-nav button.active{background:#fff;color:#111}
-.page{display:none}
-.page.active{display:block}
-.grid{
-display:grid;grid-template-columns:repeat(2,1fr);gap:10px
-}
-.grid3{
-display:grid;grid-template-columns:repeat(3,1fr);gap:10px
-}
-.stat{
-background:#090a0d;padding:13px;border-radius:9px;
-border:1px solid #29251f
-}
+nav button.active{background:white;color:#111}
+.page{display:none}.page.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:#090a0d;border:1px solid #29251f;padding:13px;border-radius:8px}
 .stat small{color:var(--muted)}
-.stat strong{
-display:block;font-size:23px;color:var(--gold);
-margin-top:6px
-}
-.big{font-size:35px;color:var(--gold);font-weight:bold}
-.gold{color:var(--gold2)}
-.muted{color:var(--muted)}
-.green{color:var(--green)}
-.red{color:var(--red)}
-.bar{
-height:9px;background:#333;border-radius:9px;
-overflow:hidden;margin-top:7px
-}
-.bar span{display:block;height:100%;background:var(--gold)}
-.item{
-padding:12px;border:1px solid var(--border);
-border-radius:9px;background:#0c0d11;margin:8px 0
-}
-.item button{margin-top:8px}
-.news{
-padding:12px;border-bottom:1px solid #302c25;
-line-height:1.5
-}
-.news:first-child{border-top:1px solid #302c25}
-.news strong{color:var(--gold2)}
-.feed{
-padding:13px;background:#0a0b0e;border-radius:10px;
-margin:10px 0;border:1px solid #272727
-}
-.decision button{display:block;width:100%;margin:8px 0}
-.award{
-display:flex;gap:12px;align-items:center;
-padding:12px;background:#0a0b0e;border:1px solid #413720;
-border-radius:10px;margin:8px 0
-}
-.awardIcon{font-size:28px}
-footer{text-align:center;color:#777;padding:25px}
-#matchText{line-height:1.8}
-@media(max-width:600px){
-main{padding:9px}
-.card{padding:13px}
-.grid3{grid-template-columns:1fr 1fr}
-header h1{font-size:24px}
-nav button{font-size:12px;padding:10px 7px}
-input,select{width:100%;margin:5px 0}
-button{max-width:100%}
-}
+.stat strong{display:block;font-size:23px;color:var(--gold);margin-top:5px}
+.gold{color:var(--gold)}.muted{color:var(--muted)}
+.big{font-size:35px;font-weight:bold;color:var(--gold)}
+.item,.feed{background:#090a0d;border:1px solid #302b22;border-radius:9px;padding:12px;margin:8px 0}
+.news{padding:12px;border-bottom:1px solid #302b22;line-height:1.5}
+.news b{color:var(--gold)}
+.bar{height:8px;background:#333;border-radius:9px;overflow:hidden;margin:7px 0}
+.bar span{height:100%;display:block;background:var(--gold)}
+.award{display:flex;gap:12px;padding:12px;border:1px solid #40351e;border-radius:9px;margin:8px 0;background:#090a0d}
+.decision button{width:100%;display:block;margin:7px 0}
+footer{text-align:center;color:#777;padding:20px}
+@media(max-width:600px){main{padding:9px}.card{padding:12px}.grid3{grid-template-columns:1fr 1fr}header h1{font-size:24px}nav button{font-size:12px;padding:10px 7px}input,select{width:100%;margin:5px 0}}
 </style>
 </head>
-
 <body>
+
 <header>
 <h1>PRO JOURNEY</h1>
-<p>BUILD YOUR LEGACY. OWN THE GAME.</p>
+<p>BLACK & GOLD • FOOTBALL CAREER SIMULATOR</p>
 </header>
 
 <main>
 
 <div id="setup" class="card">
-<h2>Create Your Footballer</h2>
-<p class="muted">Start at the academy. Become a global superstar.</p>
-
-<input id="newName" placeholder="Player name">
-
-<input id="newAge" type="number" min="15" max="35" value="17">
-
-<select id="newNation">
-<option>England</option><option>Portugal</option>
-<option>France</option><option>Brazil</option>
-<option>Argentina</option><option>Spain</option>
-<option>Germany</option><option>Netherlands</option>
-<option>Italy</option><option>United States</option>
+<h2>Create Your Player</h2>
+<input id="n" placeholder="Footballer name">
+<input id="age" type="number" value="17" min="15" max="35">
+<select id="nation">
+<option>England</option><option>Portugal</option><option>France</option>
+<option>Brazil</option><option>Argentina</option><option>Spain</option>
+<option>Germany</option><option>Italy</option><option>Netherlands</option>
 </select>
-
-<select id="newPosition">
-<option>RB</option><option>LB</option><option>CB</option>
-<option>CDM</option><option>CM</option><option>CAM</option>
-<option>RW</option><option>LW</option><option>ST</option>
+<select id="pos">
+<option>RB</option><option>LB</option><option>CB</option><option>CDM</option>
+<option>CM</option><option>CAM</option><option>RW</option><option>LW</option><option>ST</option>
 </select>
-
-<select id="newClub">
-<option>Manchester United</option><option>Arsenal</option>
-<option>Real Madrid</option><option>Barcelona</option>
-<option>Manchester City</option><option>Liverpool</option>
-<option>Chelsea</option><option>PSG</option>
-<option>Bayern Munich</option><option>Juventus</option>
-<option>Ajax</option><option>Wrexham</option>
+<select id="club">
+<option>Manchester United</option><option>Arsenal</option><option>Real Madrid</option>
+<option>Barcelona</option><option>Manchester City</option><option>Liverpool</option>
+<option>Chelsea</option><option>PSG</option><option>Bayern Munich</option>
+<option>Juventus</option><option>Ajax</option><option>Wrexham</option>
 </select>
-
-<select id="newStyle">
-<option>Balanced</option><option>Attacking</option>
-<option>Playmaker</option><option>Defensive</option>
-<option>Speedster</option><option>Finisher</option>
+<select id="style">
+<option>Balanced</option><option>Attacking</option><option>Playmaker</option>
+<option>Defensive</option><option>Speedster</option><option>Finisher</option>
 </select>
-
-<button onclick="createPlayer()">START CAREER</button>
-<button class="secondary" onclick="loadCareer()">LOAD CAREER</button>
+<button onclick="start()">START CAREER</button>
+<button class="secondary" onclick="load()">LOAD CAREER</button>
 </div>
 
 <div id="game" style="display:none">
-
 <div class="card">
 <div class="grid">
-<div>
-<h2 id="pname"></h2>
-<p class="gold" id="pclub"></p>
-<p class="muted" id="pinfo"></p>
-<p id="pstatus"></p>
-</div>
-<div style="text-align:right">
-<div class="muted">OVERALL</div>
-<div class="big" id="ovr">60</div>
-<div class="gold" id="potential"></div>
-</div>
+<div><h2 id="pn"></h2><p class="gold" id="pc"></p><p class="muted" id="pi"></p><p id="status"></p></div>
+<div style="text-align:right"><small>OVERALL</small><div class="big" id="ov"></div><div id="pot" class="gold"></div></div>
 </div>
 </div>
 
 <nav>
-<button class="active" onclick="page('home',this)">Home</button>
-<button onclick="page('match',this)">Matches</button>
-<button onclick="page('training',this)">Training</button>
-<button onclick="page('market',this)">Market</button>
-<button onclick="page('life',this)">Lifestyle</button>
-<button onclick="page('social',this)">Social</button>
-<button onclick="page('news',this)">News</button>
-<button onclick="page('awards',this)">Awards</button>
-<button onclick="page('career',this)">Career</button>
+<button class="active" onclick="tab('home',this)">Home</button>
+<button onclick="tab('match',this)">Match</button>
+<button onclick="tab('league',this)">League</button>
+<button onclick="tab('players',this)">Players</button>
+<button onclick="tab('market',this)">Transfers</button>
+<button onclick="tab('training',this)">Training</button>
+<button onclick="tab('life',this)">Lifestyle</button>
+<button onclick="tab('social',this)">Social</button>
+<button onclick="tab('news',this)">News</button>
+<button onclick="tab('awards',this)">Awards</button>
+<button onclick="tab('career',this)">Career</button>
 </nav>
 
 <section id="home" class="page active">
-<div class="card">
-<h2>Player Dashboard</h2>
+<div class="card"><h2>Player Dashboard</h2>
 <div class="grid">
-<div class="stat"><small>Bank Balance</small><strong id="cash"></strong></div>
-<div class="stat"><small>Market Value</small><strong id="value"></strong></div>
+<div class="stat"><small>Money</small><strong id="cash"></strong></div>
+<div class="stat"><small>Market Value</small><strong id="val"></strong></div>
 <div class="stat"><small>Goals</small><strong id="goals"></strong></div>
 <div class="stat"><small>Assists</small><strong id="assists"></strong></div>
 <div class="stat"><small>Appearances</small><strong id="apps"></strong></div>
 <div class="stat"><small>Average Rating</small><strong id="avg"></strong></div>
 <div class="stat"><small>Followers</small><strong id="followers"></strong></div>
 <div class="stat"><small>Weekly Salary</small><strong id="salary"></strong></div>
-</div>
-</div>
+</div></div>
 
-<div class="card">
-<h2>Next Fixture</h2>
-<h3 id="fixture"></h3>
-<p id="fixtureInfo" class="muted"></p>
-<button onclick="startMatch()">PLAY MATCH</button>
-</div>
-
-<div class="card">
-<h2>League Table</h2>
-<p id="league"></p>
-<p id="table"></p>
-</div>
-
-<div class="card">
-<h2>Attributes</h2>
-<div id="stats"></div>
-</div>
-
-<div class="card">
-<h2>Latest Football Headlines</h2>
-<div id="homeNews"></div>
-</div>
+<div class="card"><h2>Next Match</h2><h3 id="fixture"></h3><p id="fi"></p><button onclick="startMatch()">PLAY MATCH</button></div>
+<div class="card"><h2>Latest News</h2><div id="hn"></div></div>
+<div class="card"><h2>Player Attributes</h2><div id="attrs"></div></div>
 </section>
 
 <section id="match" class="page">
-<div class="card">
-<h2>Match Centre</h2>
-<p id="matchStatus">Your next match is waiting.</p>
-<div id="matchText"></div>
-<div id="decisions" class="decision"></div>
-</div>
-
-<div class="card">
-<h2>Match History</h2>
-<div id="matchHistory"></div>
-</div>
+<div class="card"><h2>Live Match Centre</h2><p id="mstatus">Ready for kick-off.</p><div id="mlog"></div><div id="choices" class="decision"></div></div>
+<div class="card"><h2>Match History</h2><div id="mh"></div></div>
 </section>
 
-<section id="training" class="page">
-<div class="card">
-<h2>Training Ground</h2>
-<p>Energy: <span id="energy"></span>%</p>
-<p>Morale: <span id="morale"></span>/100</p>
-<p>Form: <span id="form"></span>/100</p>
-<button onclick="train('Pace')">Pace</button>
-<button onclick="train('Shooting')">Shooting</button>
-<button onclick="train('Passing')">Passing</button>
-<button onclick="train('Defending')">Defending</button>
-<button onclick="train('Physical')">Physical</button>
-<button onclick="train('Dribbling')">Dribbling</button>
-<button onclick="train('Rest')">Rest</button>
-</div>
-<div class="card">
-<h2>Development</h2>
-<p id="development"></p>
-</div>
+<section id="league" class="page">
+<div class="card"><h2>League Table</h2><p id="ltitle"></p><div id="table"></div><button onclick="simulateLeague()">SIMULATE OTHER MATCHES</button></div>
+</section>
+
+<section id="players" class="page">
+<div class="card"><h2>Football World</h2><p class="muted">Rival players develop, score goals, gain value and compete for awards.</p><div id="rivals"></div></div>
 </section>
 
 <section id="market" class="page">
-<div class="card">
-<h2>Transfer Market</h2>
-<p>Club: <span id="marketClub"></span></p>
-<p>Value: <span id="marketValue"></span></p>
-<p>Contract: <span id="contract"></span></p>
-<button onclick="requestTransfer()">REQUEST TRANSFER</button>
-<button class="secondary" onclick="renewContract()">RENEW CONTRACT</button>
-<div id="transferOffers"></div>
-</div>
+<div class="card"><h2>Transfer Market</h2><p id="contract"></p><p id="mvalue"></p><button onclick="transferRequest()">REQUEST TRANSFER</button><button class="secondary" onclick="renew()">RENEW CONTRACT</button><div id="offers"></div></div>
+<div class="card"><h2>Transfer News</h2><div id="tn"></div></div>
+</section>
 
-<div class="card">
-<h2>Player Market News</h2>
-<div id="transferNews"></div>
-</div>
+<section id="training" class="page">
+<div class="card"><h2>Training Ground</h2><p>Energy: <span id="energy"></span>%</p><p>Morale: <span id="morale"></span></p><p>Form: <span id="form"></span></p>
+<button onclick="train('Pace')">Pace</button><button onclick="train('Shooting')">Shooting</button><button onclick="train('Passing')">Passing</button><button onclick="train('Defending')">Defending</button><button onclick="train('Physical')">Physical</button><button onclick="train('Dribbling')">Dribbling</button><button onclick="train('Rest')">Rest</button></div>
 </section>
 
 <section id="life" class="page">
-<div class="card">
-<h2>Lifestyle & Shopping</h2>
-<p>Available cash: <span id="lifeMoney"></span></p>
-<p>Luxury lifestyle can boost morale and popularity, but manage your finances!</p>
-<div id="shop"></div>
-</div>
-
-<div class="card">
-<h2>Your Possessions</h2>
-<div id="possessions"></div>
-</div>
+<div class="card"><h2>Lifestyle Shop</h2><p>Wallet: <span id="wallet"></span></p><div id="shop"></div></div>
+<div class="card"><h2>My Possessions</h2><div id="items"></div></div>
 </section>
 
 <section id="social" class="page">
-<div class="card">
-<h2>Social Media</h2>
-<p>Followers: <span id="socialFollowers"></span></p>
-<p>Reputation: <span id="reputation"></span>/100</p>
-<input id="postInput" maxlength="180" placeholder="Write a message to your fans">
-<button onclick="makePost()">PUBLISH POST</button>
-<button class="secondary" onclick="interactFans()">INTERACT WITH FANS</button>
-<div id="socialFeed"></div>
-</div>
+<div class="card"><h2>Player Social Media</h2><p>Followers: <span id="sf"></span></p><input id="post" maxlength="180" placeholder="Write a post to your fans"><button onclick="makePost()">PUBLISH</button><button class="secondary" onclick="fans()">INTERACT WITH FANS</button><div id="feed"></div></div>
 </section>
 
 <section id="news" class="page">
-<div class="card">
-<h2>World Football News</h2>
-<p class="muted">Generated career-world news, rumours and events.</p>
-<button onclick="generateNews()">REFRESH NEWS</button>
-<div id="allNews"></div>
-</div>
+<div class="card"><h2>Football Headlines</h2><button onclick="newNews()">GENERATE NEWS</button><div id="allnews"></div></div>
 </section>
 
 <section id="awards" class="page">
-<div class="card">
-<h2>Awards & Honours</h2>
-<p id="awardSummary"></p>
-<div id="awardCabinet"></div>
-</div>
-
-<div class="card">
-<h2>Season Awards</h2>
-<p class="muted">Awards are calculated at the end of each season using your performances.</p>
-<div id="awardHistory"></div>
-</div>
+<div class="card"><h2>Awards Cabinet</h2><p id="awardCount"></p><div id="cabinet"></div></div>
+<div class="card"><h2>Ballon d'Or Ranking</h2><p class="muted">Season award prediction based on player performance, goals, assists and rating.</p><div id="ballon"></div></div>
+<div class="card"><h2>Season Awards</h2><button onclick="endSeason()">END SEASON & PRESENT AWARDS</button><div id="seasonAwards"></div></div>
 </section>
 
 <section id="career" class="page">
-<div class="card">
-<h2>Career Records</h2>
-<div id="records"></div>
-</div>
-
-<div class="card">
-<h2>Season Progress</h2>
-<p id="seasonInfo"></p>
-<button onclick="finishSeason()">END SEASON & AWARDS</button>
-<button class="secondary" onclick="saveCareer()">SAVE CAREER</button>
-<button class="secondary" onclick="loadCareer()">LOAD CAREER</button>
-</div>
-
-<div class="card">
-<h2>National Team</h2>
-<p id="national"></p>
-<button onclick="nationalCall()">CHECK NATIONAL TEAM</button>
-</div>
+<div class="card"><h2>Career Records</h2><div id="records"></div></div>
+<div class="card"><h2>Career Progress</h2><p id="season"></p><button onclick="save()">SAVE CAREER</button><button class="secondary" onclick="load()">LOAD CAREER</button></div>
+<div class="card"><h2>International Football</h2><p id="national"></p><button onclick="national()">CHECK CALL-UP</button></div>
 </section>
-
 </div>
 </main>
-<footer>PRO JOURNEY • GOLD EDITION • FOOTBALL CAREER SIMULATOR</footer>
+<footer>PRO JOURNEY V3 • YOUR FOOTBALL LEGACY</footer>
 
 <script>
-const CLUBS=[
-"Manchester United","Arsenal","Real Madrid","Barcelona",
-"Manchester City","Liverpool","Chelsea","PSG",
-"Bayern Munich","Juventus","Ajax","Wrexham",
-"Inter Milan","AC Milan","Tottenham","Newcastle United"
-];
+const clubs=["Manchester United","Arsenal","Real Madrid","Barcelona","Manchester City","Liverpool","Chelsea","PSG","Bayern Munich","Juventus","Ajax","Wrexham","Inter Milan","AC Milan","Tottenham","Newcastle United"];
+const starNames=["Mbappe","Haaland","Vinicius Jr","Bellingham","Salah","Yamal","Saka","Kane","Rodri","De Bruyne","Raphinha","Hakimi","Foden","Lautaro Martinez","Bruno Fernandes"];
+const shop=[["Sports Car",2500000,"🏎️",5],["Apartment",1200000,"🏙️",4],["Designer Watch",150000,"⌚",2],["Private Jet",25000000,"✈️",7],["Mansion",15000000,"🏡",7],["Designer Clothes",500000,"👕",3],["Gaming Setup",15000,"🎮",1]];
+let p=null,match=null;
 
-const STARS=[
-"Mbappé","Haaland","Vinícius Jr.","Bellingham","Salah",
-"Yamal","Saka","Kane","Rodri","De Bruyne","Raphinha",
-"Hakimi","Foden","Lautaro Martínez","Bruno Fernandes"
-];
+function R(a,b){return Math.floor(Math.random()*(b-a+1))+a}
+function pick(a){return a[R(0,a.length-1)]}
+function money(n){return "£"+Math.round(n).toLocaleString("en-GB")}
+function clamp(n,a,b){return Math.max(a,Math.min(b,n))}
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function tab(id,b){document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active")}
 
-const SHOP=[
-{name:"Sports Car",price:2500000,icon:"🏎️",bonus:8},
-{name:"Luxury Apartment",price:1200000,icon:"🏙️",bonus:6},
-{name:"Designer Watch",price:150000,icon:"⌚",bonus:3},
-{name:"Private Jet",price:25000000,icon:"✈️",bonus:10},
-{name:"Luxury Mansion",price:15000000,icon:"🏡",bonus:10},
-{name:"Designer Collection",price:500000,icon:"👕",bonus:4},
-{name:"Gaming Setup",price:15000,icon:"🎮",bonus:2},
-{name:"Supercar Collection",price:10000000,icon:"🚘",bonus:8}
-];
-
-let p=null;
-let match=null;
-let worldNews=[];
-
-function rand(a,b){return Math.floor(Math.random()*(b-a+1))+a}
-function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
-function money(v){return "£"+Math.round(v).toLocaleString("en-GB")}
-function pick(arr){return arr[rand(0,arr.length-1)]}
-
-function createPlayer(){
-let name=document.getElementById("newName").value.trim()||"Alex";
-let age=clamp(Number(document.getElementById("newAge").value)||17,15,35);
-
-p={
-name,age,nation:document.getElementById("newNation").value,
-pos:document.getElementById("newPosition").value,
-club:document.getElementById("newClub").value,
-style:document.getElementById("newStyle").value,
-season:1,week:1,ovr:62,potential:rand(85,97),
-cash:5000,salary:500,value:100000,contract:3,
-apps:0,goals:0,assists:0,totalApps:0,totalGoals:0,totalAssists:0,
-ratingTotal:0,ratingCount:0,minutes:0,
-wins:0,draws:0,losses:0,points:0,
-energy:100,form:60,morale:75,reputation:10,
-followers:100,injured:0,
-attributes:{Pace:65,Shooting:55,Passing:60,Defending:58,Physical:60,Dribbling:60},
-possessions:[],trophies:[],awardHistory:[],
-history:[],feed:[],news:[],seasonFinished:false
-};
-
-if(p.style==="Attacking"){p.attributes.Pace+=5;p.attributes.Shooting+=5}
-if(p.style==="Playmaker"){p.attributes.Passing+=8;p.attributes.Dribbling+=4}
-if(p.style==="Defensive"){p.attributes.Defending+=8;p.attributes.Physical+=4}
-if(p.style==="Speedster"){p.attributes.Pace+=10}
-if(p.style==="Finisher"){p.attributes.Shooting+=10}
-
-document.getElementById("setup").style.display="none";
-document.getElementById("game").style.display="block";
-
-post("My professional football journey begins today! ⚽");
-addNews(p.name+" begins a new career at "+p.club+".");
-generateNews();
-update();
+function start(){
+let name=document.getElementById("n").value.trim()||"Alex";
+p={name,age:clamp(+document.getElementById("age").value||17,15,35),nation:document.getElementById("nation").value,pos:document.getElementById("pos").value,club:document.getElementById("club").value,style:document.getElementById("style").value,
+season:1,week:1,ovr:62,potential:R(85,97),cash:5000,salary:1000,contract:3,
+apps:0,goals:0,assists:0,totalApps:0,totalGoals:0,totalAssists:0,ratingTotal:0,ratingCount:0,
+wins:0,draws:0,losses:0,points:0,energy:100,form:60,morale:75,followers:100,reputation:10,injury:0,
+stats:{Pace:65,Shooting:55,Passing:60,Defending:58,Physical:60,Dribbling:60},
+history:[],news:[],feed:[],possessions:[],trophies:[],awardHistory:[],
+rivals:[],seasonDone:false};
+if(p.style==="Attacking"){p.stats.Pace+=5;p.stats.Shooting+=5}
+if(p.style==="Playmaker"){p.stats.Passing+=8;p.stats.Dribbling+=5}
+if(p.style==="Defensive")p.stats.Defending+=8;
+if(p.style==="Speedster")p.stats.Pace+=10;
+if(p.style==="Finisher")p.stats.Shooting+=10;
+makeRivals();p.ovr=calc();
+document.getElementById("setup").style.display="none";document.getElementById("game").style.display="block";
+news(p.name+" starts a professional career at "+p.club+".");
+post("My football journey starts today! ⚽");
+newNews();update();
 }
 
-function page(id,btn){
-document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
-document.getElementById(id).classList.add("active");
-document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
-btn.classList.add("active");
+function calc(){return Math.round(Object.values(p.stats).reduce((a,b)=>a+b,0)/6)}
+function makeRivals(){
+p.rivals=starNames.map((n,i)=>({name:n,club:clubs[(i+2)%clubs.length],ovr:R(78,94),age:R(20,31),goals:0,assists:0,apps:0,value:R(30000000,180000000),points:0}));
+p.rivals.push({name:"Young Prospect",club:p.club,ovr:R(55,72),age:18,goals:0,assists:0,apps:0,value:1000000,points:0});
 }
 
-function addNews(text){
+function news(t){p.news.unshift(t);p.news=p.news.slice(0,100)}
+function post(t){p.feed.unshift({t,likes:R(10,100),comments:R(1,20)});p.feed=p.feed.slice(0,25)}
+
+function newNews(){
 if(!p)return;
-p.news.unshift({text,week:p.week,season:p.season});
-p.news=p.news.slice(0,80);
-}
-
-function post(text){
-if(!p)return;
-p.feed.unshift({text,likes:rand(10,100),comments:rand(2,20)});
-p.feed=p.feed.slice(0,30);
-}
-
-function safe(s){
-return String(s).replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",
-'"':"&quot;","'":"&#39;"
-}[c]));
-}
-
-function generateNews(){
-if(!p)return;
-
-let rival=pick(CLUBS.filter(c=>c!==p.club));
-let star=pick(STARS);
-let stories=[
-()=>star+" linked with a blockbuster move to "+rival+".",
-()=>rival+" reportedly preparing a major transfer bid.",
-()=>star+" scores a stunning goal in European competition.",
-()=>rival+" manager under pressure after a disappointing run.",
-()=> "Champions League race heats up as Europe's elite clubs prepare for the next round.",
-()=> "Transfer rumours intensify as clubs look for new attacking talent.",
-()=> "Young stars are making their mark across Europe's top leagues.",
-()=>p.club+" fans demand a strong performance in the next fixture.",
-()=>star+" wins Player of the Month after a string of impressive performances.",
-()=>rival+" are scouting promising young players ahead of the transfer window.",
-()=> "Major award predictions spark debate among football fans.",
-()=> "Top clubs are preparing contract renewals for their star players.",
-()=>p.club+" reportedly monitoring several talented young footballers.",
-()=> "The title race remains wide open as the season reaches its crucial stage."
+let rival=pick(clubs.filter(c=>c!==p.club)),star=pick(p.rivals);
+let headlines=[
+star.name+" linked with a huge transfer to "+rival+".",
+rival+" preparing a major transfer bid.",
+star.name+" scores a brilliant goal in a European match.",
+rival+" manager faces pressure after a poor run of results.",
+"Champions League race heats up across Europe.",
+"Top clubs are scouting talented young players.",
+"Ballon d'Or predictions spark debate among football fans.",
+p.club+" fans demand a big performance in the next fixture.",
+star.name+" is named Player of the Month.",
+"Transfer rumours intensify as the summer window approaches.",
+"Several European clubs are planning contract renewals.",
+"Young stars are rising through the ranks of world football."
 ];
-
-let headline=pick(stories)();
-addNews(headline);
-update();
+news(pick(headlines));update();
 }
 
 function update(){
-if(!p)return;
-
-p.ovr=Math.round(Object.values(p.attributes).reduce((a,b)=>a+b,0)/6);
-p.value=Math.round(p.ovr*p.ovr*6000+p.goals*150000+p.assists*80000);
-
-document.getElementById("pname").textContent=p.name;
-document.getElementById("pclub").textContent=p.club;
-document.getElementById("pinfo").textContent=
-p.age+" • "+p.nation+" • "+p.pos+" • Season "+p.season;
-
-document.getElementById("pstatus").textContent=
-p.injured>0?"🩹 Injured • "+p.injured+" matches remaining":"Available for selection";
-
-document.getElementById("ovr").textContent=p.ovr;
-document.getElementById("potential").textContent="Potential "+p.potential;
-
-document.getElementById("cash").textContent=money(p.cash);
-document.getElementById("value").textContent=money(p.value);
-document.getElementById("goals").textContent=p.goals;
-document.getElementById("assists").textContent=p.assists;
-document.getElementById("apps").textContent=p.apps;
-document.getElementById("avg").textContent=p.ratingCount?(p.ratingTotal/p.ratingCount).toFixed(1):"0.0";
-document.getElementById("followers").textContent=p.followers.toLocaleString();
-document.getElementById("salary").textContent=money(p.salary);
-
-document.getElementById("fixture").textContent=p.club+" vs "+pick(CLUBS.filter(c=>c!==p.club));
-document.getElementById("fixtureInfo").textContent="League • Week "+p.week+" • Season "+p.season;
-
-document.getElementById("league").textContent=p.club+" League Campaign";
-document.getElementById("table").textContent=
-"W "+p.wins+" | D "+p.draws+" | L "+p.losses+" | Points "+p.points;
-
-document.getElementById("stats").innerHTML=
-Object.entries(p.attributes).map(([k,v])=>
-`<p>${k} <b>${v}</b><div class="bar"><span style="width:${v}%"></span></div></p>`
-).join("");
-
-document.getElementById("energy").textContent=p.energy;
-document.getElementById("morale").textContent=p.morale;
-document.getElementById("form").textContent=p.form;
-document.getElementById("development").textContent=
-"Age "+p.age+" • Overall "+p.ovr+" • Potential "+p.potential;
-
-document.getElementById("marketClub").textContent=p.club;
-document.getElementById("marketValue").textContent=money(p.value);
-document.getElementById("contract").textContent=p.contract+" years";
-document.getElementById("lifeMoney").textContent=money(p.cash);
-
-document.getElementById("homeNews").innerHTML=
-p.news.slice(0,4).map(n=>`<div class="news">${safe(n.text)}</div>`).join("");
-
-document.getElementById("allNews").innerHTML=
-p.news.map(n=>`<div class="news"><strong>FOOTBALL NEWS</strong><br>${safe(n.text)}</div>`).join("");
-
-document.getElementById("transferNews").innerHTML=
-p.news.filter(n=>n.text.toLowerCase().includes("transfer")||n.text.toLowerCase().includes("bid"))
-.slice(0,10).map(n=>`<div class="news">${safe(n.text)}</div>`).join("");
-
-document.getElementById("socialFollowers").textContent=p.followers.toLocaleString();
-document.getElementById("reputation").textContent=p.reputation;
-
-document.getElementById("socialFeed").innerHTML=
-p.feed.map(f=>`<div class="feed"><b>${safe(p.name)}</b><p>${safe(f.text)}</p>
-❤️ ${f.likes} likes • 💬 ${f.comments} comments</div>`).join("");
-
-document.getElementById("matchHistory").innerHTML=
-p.history.slice().reverse().map(x=>`<div class="item">${safe(x)}</div>`).join("");
-
-document.getElementById("records").innerHTML=
-`<p>Total appearances: ${p.totalApps}</p>
-<p>Total goals: ${p.totalGoals}</p>
-<p>Total assists: ${p.totalAssists}</p>
-<p>Career average rating: ${p.ratingCount?(p.ratingTotal/p.ratingCount).toFixed(2):"0.0"}</p>
-<p>Current club: ${safe(p.club)}</p>
-<p>Career seasons: ${p.season}</p>
-<p>Career trophies: ${p.trophies.length}</p>`;
-
-document.getElementById("seasonInfo").textContent=
-"Season "+p.season+" • Week "+p.week+"/38 • Age "+p.age;
-
-document.getElementById("awardSummary").textContent=
-p.trophies.length+" career honours won.";
-
-document.getElementById("awardCabinet").innerHTML=
-p.trophies.length?p.trophies.map(t=>
-`<div class="award"><div class="awardIcon">🏆</div><div>${safe(t)}</div></div>`
-).join(""):"No awards yet. Make history!";
-
-document.getElementById("awardHistory").innerHTML=
-p.awardHistory.map(a=>`<div class="award"><div class="awardIcon">🥇</div><div>${safe(a)}</div></div>`).join("")||"No season awards yet.";
-
-document.getElementById("national").textContent=
-p.nation+" • "+(p.ovr>=80?"International selection contender":"Develop your player to earn a call-up.");
-
-document.getElementById("shop").innerHTML=SHOP.map((s,i)=>
-`<div class="item">${s.icon} <b>${s.name}</b>
-<p>Price: ${money(s.price)}</p>
-<p class="muted">Morale bonus: +${s.bonus}</p>
-<button onclick="buyItem(${i})">BUY</button></div>`
-).join("");
-
-document.getElementById("possessions").innerHTML=
-p.possessions.map(x=>`<div class="item">${safe(x)}</div>`).join("")||"Nothing purchased yet.";
+if(!p)return;p.ovr=calc();p.value=Math.round(p.ovr*p.ovr*6000+p.goals*150000+p.assists*80000);
+document.getElementById("pn").textContent=p.name;
+document.getElementById("pc").textContent=p.club;
+document.getElementById("pi").textContent=p.age+" • "+p.nation+" • "+p.pos+" • Season "+p.season;
+document.getElementById("status").textContent=p.injury?"Injured • "+p.injury+" matches remaining":"Available for selection";
+document.getElementById("ov").textContent=p.ovr;document.getElementById("pot").textContent="Potential "+p.potential;
+document.getElementById("cash").textContent=money(p.cash);document.getElementById("val").textContent=money(p.value);
+document.getElementById("goals").textContent=p.goals;document.getElementById("assists").textContent=p.assists;
+document.getElementById("apps").textContent=p.apps;document.getElementById("avg").textContent=p.ratingCount?(p.ratingTotal/p.ratingCount).toFixed(1):"0.0";
+document.getElementById("followers").textContent=p.followers.toLocaleString();document.getElementById("salary").textContent=money(p.salary);
+document.getElementById("fixture").textContent=p.club+" vs "+pick(clubs.filter(c=>c!==p.club));
+document.getElementById("fi").textContent="League match • Week "+p.week+" • Season "+p.season;
+document.getElementById("hn").innerHTML=p.news.slice(0,5).map(t=>`<div class="news">${safe(t)}</div>`).join("");
+document.getElementById("allnews").innerHTML=p.news.map(t=>`<div class="news">${safe(t)}</div>`).join("");
+document.getElementById("attrs").innerHTML=Object.entries(p.stats).map(([k,v])=>`<p>${k}: ${v}<div class="bar"><span style="width:${v}%"></span></div></p>`).join("");
+document.getElementById("energy").textContent=p.energy;document.getElementById("morale").textContent=p.morale;document.getElementById("form").textContent=p.form;
+document.getElementById("ltitle").textContent="League Season "+p.season+" • "+p.club;
+let standings=clubs.map(c=>({club:c,points:c===p.club?p.points:R(10,65),gf:R(10,60),ga:R(10,55)}));
+standings.sort((a,b)=>b.points-a.points);
+document.getElementById("table").innerHTML=standings.map((x,i)=>`<div class="item">${i+1}. ${safe(x.club)} — ${x.points} pts | GD ${x.gf-x.ga}</div>`).join("");
+document.getElementById("rivals").innerHTML=p.rivals.slice().sort((a,b)=>b.ovr-a.ovr).map(r=>`<div class="item"><b>${safe(r.name)}</b> • ${safe(r.club)}<p>OVR ${r.ovr} • Age ${r.age} • Value ${money(r.value)}</p><p>Goals ${r.goals} • Assists ${r.assists}</p></div>`).join("");
+document.getElementById("contract").textContent="Contract: "+p.contract+" years • Weekly salary "+money(p.salary);
+document.getElementById("mvalue").textContent="Market value: "+money(p.value);
+document.getElementById("tn").innerHTML=p.news.filter(t=>t.toLowerCase().includes("transfer")||t.toLowerCase().includes("bid")).slice(0,12).map(t=>`<div class="news">${safe(t)}</div>`).join("");
+document.getElementById("wallet").textContent=money(p.cash);
+document.getElementById("shop").innerHTML=shop.map((s,i)=>`<div class="item">${s[2]} <b>${s[0]}</b><p>Price ${money(s[1])} • Morale +${s[3]}</p><button onclick="buy(${i})">BUY</button></div>`).join("");
+document.getElementById("items").innerHTML=p.possessions.map(t=>`<div class="item">${safe(t)}</div>`).join("")||"No possessions yet.";
+document.getElementById("sf").textContent=p.followers.toLocaleString();
+document.getElementById("feed").innerHTML=p.feed.map(f=>`<div class="feed"><b>${safe(p.name)}</b><p>${safe(f.t)}</p>❤️ ${f.likes} • 💬 ${f.comments}</div>`).join("");
+document.getElementById("mh").innerHTML=p.history.slice().reverse().map(t=>`<div class="item">${safe(t)}</div>`).join("");
+document.getElementById("records").innerHTML=`Total appearances ${p.totalApps}<br>Total goals ${p.totalGoals}<br>Total assists ${p.totalAssists}<br>Overall ${p.ovr}<br>Career trophies ${p.trophies.length}<br>Average rating ${p.ratingCount?(p.ratingTotal/p.ratingCount).toFixed(2):"0.0"}`;
+document.getElementById("season").textContent="Season "+p.season+" • Week "+p.week+"/38 • Age "+p.age;
+document.getElementById("awardCount").textContent=p.trophies.length+" honours won";
+document.getElementById("cabinet").innerHTML=p.trophies.map(t=>`<div class="award">🏆 ${safe(t)}</div>`).join("")||"No trophies yet.";
+document.getElementById("awardHistory").textContent="";
+document.getElementById("national").textContent=p.ovr>=80?p.nation+" national team contender":p.nation+" • Keep improving to earn a call-up.";
+document.getElementById("ballon").innerHTML=ballonList().map((x,i)=>`<div class="award">${i+1}. ${safe(x.name)} • ${x.score} points • ${x.club}</div>`).join("");
+document.getElementById("seasonAwards").innerHTML=p.awardHistory.slice(0,20).map(t=>`<div class="award">🏅 ${safe(t)}</div>`).join("");
 }
 
 function startMatch(){
 if(match){alert("Finish your current match first.");return}
-if(p.injured>0){alert("You're injured. You cannot play this match.");return}
-if(p.energy<20){alert("Your player is too tired. Rest or train later.");return}
-
-match={
-opp:pick(CLUBS.filter(c=>c!==p.club)),
-minute:0,score:0,oppScore:0,
-rating:6.2,goals:0,assists:0,minutes:0,
-finished:false
-};
-
-document.getElementById("matchStatus").textContent=
-p.club+" vs "+match.opp+" • LIVE";
-
-document.getElementById("matchText").innerHTML=
-"<h3>Kick-off!</h3><p>The referee starts the match. What will you do?</p>";
-
-decision();
+if(p.injury){alert("You are injured.");return}
+if(p.energy<20){alert("You need to rest.");return}
+match={opp:pick(clubs.filter(c=>c!==p.club)),minute:0,score:0,oppScore:0,goals:0,assists:0,rating:6.2};
+document.getElementById("mstatus").textContent=p.club+" vs "+match.opp+" • LIVE";
+document.getElementById("mlog").innerHTML="<h3>Kick-off!</h3><p>The match begins. Make your decisions.</p>";
+choices();
 }
 
-function decision(){
-if(!match)return;
+function choices(){
+document.getElementById("choices").innerHTML=["Press High","Counterattack","Build Up","Dribble","Shoot","Defend","Ask for Substitution"].map(t=>`<button onclick="decision('${t}')">${t}</button>`).join("");
+}
 
-documen
+function decision(c){
+if(!match)return;
+match.minute+=R(8,15);
+let a=p.ovr/100,text="";
+if(c==="Press High"){if(Math.random()<a*.6){text="Your press wins the ball!";match.rating+=.3}else{text="The opposition plays through your press.";match.rating-=.2}}
+if(c==="Counterattack"){if(Math.random()<a*.65){text="You launch a dangerous counterattack.";match.rating+=.3;if(Math.random()<.3){match.score++;match.goals++;text+=" GOAL!"}}else{text="The counter breaks down.";match.rating-=.1}}
+if(c==="Build Up"){if(Math.random()<a*.8){text="You control possession and create a chance.";match.rating+=.3;if(Math.random()<.2){match.score++;match.assists++;text+=" Your pass leads to a GOAL!"}}else{text="A misplaced pass loses possession.";match.rating-=.2}}
+if(c==="Dribble"){if(Math.random()<a*.6){text="You beat the defender with skill.";match.rating+=.3;if(Math.random()<.25){match.score++;match.goals++;text+=" GOAL!"}}else{text="The defender tackles you.";match.rating-=.2}}
+if(c==="Shoot"){if(Math.random()<a*.45){text="You get a shot away!";if(Math.random()<.35){match.score++;match.goals++;match.rating+=1;text+=" GOAL!"}else{text+=" The keeper saves it."}}else{text="Your shot misses the target.";match.rating-=.2}}
+if(c==="Defend"){if(Math.random()<a*.7){text="You make an important tackle.";match.rating+=.3}else{text="The opposition gets past you.";match.rating-=.2}}
+if(c==="Ask for Substitution"){finishMatch(true);return}
+if(match.
