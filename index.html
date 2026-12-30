@@ -3,397 +3,475 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pro Journey Soccer 6.0</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pro Journey Soccer</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#07101b;color:#edf4ff;font-family:Arial,sans-serif}
-header{background:linear-gradient(120deg,#173653,#07101b);padding:20px;border-bottom:1px solid #29445e}
-h1{color:#ffc84a;margin:0;font-size:24px}
-header p{color:#a5bbd2;font-size:13px}
-nav{display:flex;gap:7px;overflow-x:auto;padding:10px;background:#101c2b;position:sticky;top:0;z-index:5}
-button{background:#243c56;color:white;border:1px solid #3d5874;border-radius:9px;padding:11px;font-weight:bold;cursor:pointer;margin:3px}
-button:hover{filter:brightness(1.2)}
-.primary{background:#ffc84a;color:#111;border-color:#ffc84a}
-.green{background:#17583e}
-.red{background:#602c3a}
-.wrap{max-width:1000px;margin:auto;padding:14px}
-.panel{background:#132235;border:1px solid #294057;border-radius:14px;padding:16px;margin:12px 0}
-h2{margin-top:0;color:#ffc84a}
-h3{color:#8bc6ff}
-p{line-height:1.5}
-.muted{color:#9bb0c7;font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.stat{background:#1d3147;border-radius:10px;padding:12px}
-.stat b{display:block;font-size:23px;margin-top:5px}
-input,select,textarea{width:100%;padding:11px;margin:6px 0;background:#0b1725;color:white;border:1px solid #3d5874;border-radius:8px}
-label{color:#a5bbd2;font-size:12px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.bar{height:8px;background:#293c51;border-radius:8px;overflow:hidden;margin:8px 0 15px}
-.bar i{display:block;height:100%;background:#3de0a0}
-table{width:100%;border-collapse:collapse;font-size:12px}
-td,th{padding:8px 5px;border-bottom:1px solid #2a3e53;text-align:center}
-th{color:#ffc84a}
-td:nth-child(2),th:nth-child(2){text-align:left}
-.you{background:#254538}
-.item{padding:12px 0;border-bottom:1px solid #2a3e53}
-.badge{background:#263e58;padding:5px 8px;border-radius:6px;font-size:11px}
-#notice{display:none;background:#184733;padding:12px;border-radius:9px}
-footer{text-align:center;padding:20px;color:#7389a1;font-size:12px}
-@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}}
+body{margin:0;background:#08111f;color:#f4f7ff;font-family:Arial,sans-serif}
+header{background:#101e32;padding:18px;text-align:center;border-bottom:2px solid #23d18b}
+header h1{margin:0;color:#23d18b}
+header p{margin:6px 0 0;color:#9eb1cb}
+main{max-width:950px;margin:auto;padding:16px}
+.card{background:#13243a;border:1px solid #293f5c;border-radius:12px;padding:16px;margin:12px 0}
+h2,h3{color:#23d18b}
+button,select,input{padding:12px;border-radius:8px;border:0;margin:5px;font-size:15px}
+button{background:#23d18b;color:#06140e;font-weight:bold;cursor:pointer}
+button:hover{filter:brightness(1.1)}
+button.secondary{background:#29415f;color:white}
+button:disabled{opacity:.4}
+input,select{background:#eaf1ff;color:#101a2a;max-width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.stat{background:#0b192b;padding:12px;border-radius:8px;text-align:center}
+.stat strong{display:block;font-size:22px;color:#23d18b}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 5px;text-align:center;border-bottom:1px solid #2b405b}
+th{color:#23d18b}
+.left{text-align:left}
+.small{font-size:13px;color:#9eb1cb}
+.log{background:#081522;padding:12px;border-radius:8px;line-height:1.7}
+.bar{height:12px;background:#273e5b;border-radius:10px;overflow:hidden}
+.bar div{height:100%;background:#23d18b}
+footer{text-align:center;color:#70849e;padding:25px}
 </style>
 </head>
 <body>
 <header>
-<div class="row"><div><h1>⚽ PRO JOURNEY SOCCER</h1><p>Career Football Simulator · Tournament Edition</p></div><span class="badge">VERSION 6.0</span></div>
+<h1>⚽ PRO JOURNEY SOCCER</h1>
+<p>Your road to football greatness</p>
 </header>
-
-<nav>
-<button onclick="go('main')">🏠 Main Menu</button>
-<button onclick="go('career')">👤 Player Career</button>
-<button onclick="go('league')">📊 League</button>
-<button onclick="go('ucl')">🌍 Champions League</button>
-<button onclick="go('cup')">🏆 Domestic Cup</button>
-<button onclick="go('training')">🏋 Training</button>
-<button onclick="go('challenges')">🎯 Challenges</button>
-<button onclick="go('save')">💾 Save</button>
-</nav>
-
-<main class="wrap">
-<div id="notice"></div>
-<div id="screen"></div>
-</main>
-<footer>Pro Journey Soccer · Fictional football world · Offline save</footer>
+<main id="app"></main>
+<footer>Pro Journey Soccer • Career Football Simulator</footer>
 
 <script>
 "use strict";
-const $=id=>document.getElementById(id);
-const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
-const pick=a=>a[rnd(0,a.length-1)];
-const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 
-const leagues={
-"Premier League":["Manchester City","Arsenal","Liverpool","Manchester United","Chelsea","Newcastle","Tottenham","Aston Villa"],
-"La Liga":["Real Madrid","Barcelona","Atletico Madrid","Sevilla","Valencia","Real Sociedad","Villarreal","Girona"],
-"Bundesliga":["Bayern Munich","Dortmund","Leverkusen","Leipzig","Frankfurt","Stuttgart","Freiburg","Wolfsburg"],
-"Serie A":["Inter","AC Milan","Juventus","Napoli","Roma","Lazio","Atalanta","Fiorentina"],
+const LEAGUES = {
+"Premier League":["Manchester United","Manchester City","Arsenal","Liverpool","Chelsea","Tottenham","Newcastle","Aston Villa"],
+"La Liga":["Real Madrid","Barcelona","Atletico Madrid","Sevilla","Valencia","Real Sociedad","Villarreal","Athletic Bilbao"],
+"Serie A":["Inter Milan","AC Milan","Juventus","Napoli","Roma","Lazio","Atalanta","Fiorentina"],
+"Bundesliga":["Bayern Munich","Borussia Dortmund","Leverkusen","RB Leipzig","Frankfurt","Stuttgart","Wolfsburg","Freiburg"],
 "Ligue 1":["PSG","Marseille","Monaco","Lyon","Lille","Nice","Rennes","Lens"],
-"Primeira Liga":["Benfica","Porto","Sporting CP","Braga","Guimaraes","Boavista","Rio Ave","Farense"],
-"Eredivisie":["Ajax","PSV","Feyenoord","AZ Alkmaar","Twente","Utrecht","Heerenveen","Sparta"],
-"Super League X":["Titan FC","Royal United","Metro Stars","Blue Phoenix","Red Wolves","Ocean City","Galaxy 99","Iron Lions"]
+"Portugal":["Benfica","Porto","Sporting CP","Braga","Guimaraes","Boavista","Famalicao","Rio Ave"],
+"MLS":["LAFC","Inter Miami","LA Galaxy","Seattle","Atlanta","New York City","Austin","Orlando"],
+"Championship":["Leeds United","Burnley","Sunderland","West Brom","Norwich","Middlesbrough","Coventry","Bristol City"]
 };
-const positions=["ST","LW","RW","CAM","CM","CDM","LB","RB","CB","GK"];
-const challenges=[
-["Relegation Rescue","Red Wolves","Keep your club in the top division"],
-["Wonderkid Breakthrough","Ajax","Reach 80 overall"],
-["Champions League Underdog","Braga","Win the Champions League"],
-["Golden Boot","PSG","Score 25 league goals"],
-["World Journey","Farense","Transfer to a major European club"]
-];
 
-let game=null,screen="main";
+let game = null;
+let currentView = "home";
 
-function notify(t){
-$("notice").textContent=t;
-$("notice").style.display="block";
-setTimeout(()=>$("notice").style.display="none",3500);
+function el(id){return document.getElementById(id)}
+function rand(n){return Math.floor(Math.random()*n)}
+function pick(a){return a[rand(a.length)]}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+function render(html){
+ el("app").innerHTML=html;
 }
-function go(where){screen=where;render()}
-function ageOf(dob){
-let d=new Date(dob+"T12:00:00"),n=new Date();
-return n.getFullYear()-d.getFullYear()-((n.getMonth()<d.getMonth()||(n.getMonth()===d.getMonth()&&n.getDate()<d.getDate()))?1:0);
+function button(label,fn,secondary=false){
+ return `<button class="${secondary?'secondary':''}" onclick="${fn}">${label}</button>`;
 }
+function home(){
+ currentView="home";
+ render(`
+ <div class="card">
+ <h2>Welcome to Pro Journey Soccer</h2>
+ <p>Become a professional footballer. Play matches, develop your player, win trophies and build your legacy.</p>
+ <div class="grid">
+ <button onclick="newCareer()">PLAYER CAREER</button>
+ <button class="secondary" onclick="showLeagues()">LEAGUES</button>
+ <button class="secondary" onclick="showChallenges()">CHALLENGES</button>
+ <button class="secondary" onclick="showUCLInfo()">CHAMPIONS LEAGUE</button>
+ <button class="secondary" onclick="showCupInfo()">DOMESTIC CUP</button>
+ <button class="secondary" onclick="loadCareer()">LOAD CAREER</button>
+ </div>
+ </div>
+ <div class="card"><h3>Game Features</h3>
+ <p>Career seasons • League tables • UCL • Domestic Cup • Player progression • Training • Challenges • Saving</p>
+ <p class="small">All clubs, results and career progress are simulated locally in your browser.</p></div>
+ `);
+}
+
+function newCareer(){
+ currentView="create";
+ render(`
+ <div class="card"><h2>Create Your Player</h2>
+ <label>Player Name<br><input id="pname" value="Alex"></label><br>
+ <label>Position<br><select id="pos">
+ <option>RB</option><option>LB</option><option>CB</option><option>RW</option><option>LW</option><option>CM</option><option>CAM</option><option>ST</option><option>CDM</option>
+ </select></label><br>
+ <label>Starting Club<br><select id="club"></select></label><br>
+ <label>League<br><select id="league" onchange="updateClubList()">
+ ${Object.keys(LEAGUES).map(x=>`<option>${x}</option>`).join("")}
+ </select></label><br>
+ <label>Age<br><select id="age"><option>16</option><option>17</option><option>18</option><option>19</option><option>20</option></select></label><br>
+ <button onclick="createCareer()">START CAREER</button>
+ ${button("BACK TO MENU","home()",true)}
+ </div>`);
+ updateClubList();
+}
+function updateClubList(){
+ let l=el("league").value;
+ el("club").innerHTML=LEAGUES[l].map(c=>`<option>${c}</option>`).join("");
+}
+
+function makeSchedule(teams){
+ let arr=teams.slice();
+ let rounds=[];
+ for(let r=0;r<arr.length-1;r++){
+  let games=[];
+  for(let i=0;i<arr.length/2;i++){
+   let a=arr[i],b=arr[arr.length-1-i];
+   if((r+i)%2===0) games.push([a,b]);
+   else games.push([b,a]);
+  }
+  rounds.push(games);
+  arr=[arr[0],arr[arr.length-1],...arr.slice(1,arr.length-1)];
+ }
+ return rounds;
+}
+
 function createCareer(){
-let name=$("pname").value.trim()||"Alex";
-let dob=$("pdob").value||"2009-01-01";
-let league=$("pleague").value,club=$("pclub").value,pos=$("ppos").value;
-let age=ageOf(dob);
-if(age<15||age>35){notify("Player must be 15–35 years old.");return}
-game={
-name,dob,age,league,club,pos,season:1,maxSeasons:30,
-ovr:68,potential:92,pace:70,shoot:66,pass:65,drib:68,def:45,stamina:70,
-energy:100,fitness:100,morale:75,trust:55,form:50,
-goals:0,assists:0,apps:0,minutes:0,
-sg:0,sa:0,sapps:0,ratingSum:0,
-money:5000,salary:2500,followers:1200,rep:10,
-contract:3,injury:0,history:[],awards:[],social:[],
-training:[],challenge:null,challengeWins:[],
-leagueTable:[],leagueRounds:[],leagueRound:0,
-cup:{round:0,teams:[],matches:[],champion:null},
-ucl:{phase:"league",round:0,teams:[],table:[],fixtures:[],played:[],semis:[],final:null,champion:null},
-seasonOver:false,lastEvent:"Welcome to professional football!"
-};
-setupCompetitions();
-recalc();
-save();
-go("career");
-notify("Career started!");
+ let name=el("pname").value.trim()||"Alex";
+ let league=el("league").value;
+ let club=el("club").value;
+ let teams=LEAGUES[league].slice();
+ let rounds=makeSchedule(teams);
+ game={
+ name,position:el("pos").value,age:Number(el("age").value),
+ club,league,teams,rounds,round:0,season:1,
+ rating:65,potential:90,energy:100,morale:75,
+ goals:0,assists:0,appearances:0,playerRating:0,
+ playedMatches:0,wins:0,draws:0,losses:0,
+ leagueTable:{},leagueFinished:false,
+ cup:null,ucl:null,
+ trophies:[],history:[],careerLog:[],
+ };
+ initTable(game);
+ game.cup=makeCup();
+ game.ucl=makeUCL();
+ saveCareer(false);
+ dashboard();
 }
-function recalc(){
-if(!game)return;
-game.ovr=Math.round((game.pace+game.shoot+game.pass+game.drib+game.def+game.stamina)/6);
-}
-function tableFor(teams){
-return teams.map(club=>({club,p:0,w:0,d:0,l:0,gf:0,ga:0,pts:0}));
-}
-function schedule(teams){
-let arr=[...teams],rounds=[];
-for(let r=0;r<arr.length-1;r++){
-let matches=[];
-for(let i=0;i<arr.length/2;i++){
-let home=arr[i],away=arr[arr.length-1-i];
-if((r+i)%2)[home,away]=[away,home];
-matches.push({home,away,played:false,score:null});
-}
-rounds.push(matches);
-arr.splice(1,0,arr.pop());
-}
-return rounds;
-}
-function setupCompetitions(){
-let teams=leagues[game.league];
-game.leagueTable=tableFor(teams);
-game.leagueRounds=schedule(teams);
-game.leagueRound=0;
 
-// 8-team UCL league phase: each team plays every other team once.
-game.ucl.teams=Object.keys(leagues).flatMap(l=>leagues[l]).sort(()=>Math.random()-.5).slice(0,8);
-game.ucl.table=tableFor(game.ucl.teams);
-game.ucl.fixtures=schedule(game.ucl.teams);
-game.ucl.played=[];
-game.ucl.round=0;
-game.ucl.phase="league";
-game.ucl.semis=[];
-game.ucl.final=null;
-game.ucl.champion=null;
+function initTable(g){
+ g.leagueTable={};
+ g.teams.forEach(t=>g.leagueTable[t]={P:0,W:0,D:0,L:0,GF:0,GA:0,PTS:0});
+}
+function makeCup(){
+ let teams=Object.values(LEAGUES).flat();
+ teams=teams.sort(()=>Math.random()-.5).slice(0,8);
+ return {teams,round:0,fixtures:teams.reduce((a,t,i)=>i%2===0?a.concat([[teams[i],teams[i+1]]]):a,[]),champion:null};
+}
+function makeUCL(){
+ let teams=Object.values(LEAGUES).flat().sort(()=>Math.random()-.5).slice(0,8);
+ return {teams,round:0,schedule:makeSchedule(teams),table:{},knockouts:null,champion:null};
+}
 
-// Eight-team domestic knockout cup.
-game.cup.teams=[...teams].sort(()=>Math.random()-.5);
-game.cup.round=1;
-game.cup.matches=makeCupMatches(game.cup.teams);
-game.cup.champion=null;
+function dashboard(){
+ currentView="career";
+ if(!game){home();return}
+ render(`
+ <div class="card"><h2>${esc(game.name)} • Player Career</h2>
+ <p>${esc(game.club)} | ${esc(game.league)} | Season ${game.season} | Age ${game.age}</p>
+ <div class="grid">
+ <div class="stat"><strong>${game.rating}</strong>OVR</div>
+ <div class="stat"><strong>${game.energy}</strong>Energy</div>
+ <div class="stat"><strong>${game.goals}</strong>Goals</div>
+ <div class="stat"><strong>${game.assists}</strong>Assists</div>
+ <div class="stat"><strong>${game.appearances}</strong>Apps</div>
+ <div class="stat"><strong>${game.trophies.length}</strong>Trophies</div>
+ </div>
+ <p>Position: ${game.position} • Morale: ${game.morale}</p>
+ <div class="bar"><div style="width:${game.energy}%"></div></div>
+ </div>
+ <div class="card"><h3>Career Hub</h3>
+ <div class="grid">
+ <button onclick="playLeague()">PLAY NEXT LEAGUE ROUND</button>
+ <button onclick="showTable()">LEAGUE TABLE</button>
+ <button onclick="showFixtures()">FIXTURES</button>
+ <button onclick="showCup()">DOMESTIC CUP</button>
+ <button onclick="showUCL()">CHAMPIONS LEAGUE</button>
+ <button onclick="training()">TRAINING</button>
+ <button onclick="stats()">PLAYER STATS</button>
+ <button onclick="advanceSeason()">NEXT SEASON</button>
+ <button class="secondary" onclick="saveCareer()">SAVE CAREER</button>
+ <button class="secondary" onclick="home()">MAIN MENU</button>
+ </div></div>
+ <div class="card"><h3>Career News</h3><div class="log">${game.careerLog.slice(-5).reverse().map(x=>esc(x)).join("<br>")||"Your journey begins now."}</div></div>
+ `);
 }
-function makeCupMatches(teams){
-let matches=[];
-for(let i=0;i<teams.length;i+=2){
-matches.push({a:teams[i],b:teams[i+1],played:false,winner:null,score:null});
+
+function addLog(msg){
+ game.careerLog.push("Season "+game.season+": "+msg);
+ if(game.careerLog.length>40)game.careerLog.shift();
 }
-return matches;
+
+function simScore(a,b){
+ let base=rand(4);
+ let diff=(clubStrength(a)-clubStrength(b))/20;
+ let home=Math.random()<.15?1:0;
+ let x=Math.max(0,Math.round(base+diff+home));
+ let y=Math.max(0,Math.round(rand(3)-diff));
+ return [x,y];
 }
-function result(){
-let a=rnd(0,4),b=rnd(0,4);
-if(a===b&&Math.random()<.5)a++;
-return [a,b];
+function clubStrength(c){
+ if(c===game.club)return game.rating+5;
+ let elite=["Real Madrid","Barcelona","Manchester City","Liverpool","Bayern Munich","PSG","Inter Milan"];
+ return elite.includes(c)?82:70+rand(10);
 }
-function updateTable(table,a,b,score){
-let x=table.find(t=>t.club===a),y=table.find(t=>t.club===b);
-if(!x||!y)return;
-x.p++;y.p++;x.gf+=score[0];x.ga+=score[1];y.gf+=score[1];y.ga+=score[0];
-if(score[0]>score[1]){x.w++;y.l++;x.pts+=3}
-else if(score[0]<score[1]){y.w++;x.l++;y.pts+=3}
-else{x.d++;y.d++;x.pts++;y.pts++}
+function recordResult(table,a,b,x,y){
+ table[a].P++;table[b].P++;
+ table[a].GF+=x;table[a].GA+=y;
+ table[b].GF+=y;table[b].GA+=x;
+ if(x>y){table[a].W++;table[b].L++;table[a].PTS+=3}
+ else if(y>x){table[b].W++;table[a].L++;table[b].PTS+=3}
+ else{table[a].D++;table[b].D++;table[a].PTS++;table[b].PTS++}
 }
+function playLeague(){
+ if(game.round>=game.rounds.length){alert("League season is complete!");dashboard();return}
+ let fixtures=game.rounds[game.round];
+ let my=fixtures.find(f=>f.includes(game.club));
+ if(!my){alert("Your club has no fixture this round.");return}
+ let opponent=my[0]===game.club?my[1]:my[0];
+ let [gf,ga]=simScore(game.club,opponent);
+ let performance=rand(4)+6;
+ game.energy=Math.max(0,game.energy-15);
+ if(game.energy<20)performance-=2;
+ game.appearances++;game.playedMatches++;
+ game.playerRating+=performance;
+ if(gf>ga)game.wins++;
+ else if(gf===ga)game.draws++;
+ else game.losses++;
+ if(Math.random()<.55){game.goals++;addLog("You scored a goal against "+opponent)}
+ if(Math.random()<.4){game.assists++;addLog("You recorded an assist")}
+ game.rating=Math.min(99,game.rating+(Math.random()<.35?1:0));
+ recordResult(game.leagueTable,my[0],my[1],gf,ga);
+ fixtures.filter(f=>!f.includes(game.club)).forEach(f=>{
+  let [x,y]=simScore(f[0],f[1]);recordResult(game.leagueTable,f[0],f[1],x,y);
+ });
+ game.round++;
+ addLog(`${game.club} ${gf}-${ga} ${opponent}. Match rating ${performance}.`);
+ saveCareer(false);
+ matchReport(game.club,gf,opponent,ga,performance,"League");
+}
+function matchReport(a,x,b,y,r,comp){
+ render(`<div class="card"><h2>${comp} Match Result</h2>
+ <h1 style="text-align:center">${esc(a)} ${x} - ${y} ${esc(b)}</h1>
+ <p>Your match rating: <strong>${r}/10</strong></p>
+ <p>Goals and assists may be added to your season stats. Your player gained experience.</p>
+ ${button("CONTINUE CAREER","dashboard()")}
+ </div>`);
+}
+
 function sortedTable(table){
-return [...table].sort((a,b)=>b.pts-a.pts||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf);
+ return Object.entries(table).sort((a,b)=>b[1].PTS-a[1].PTS||(b[1].GF-b[1].GA)-(a[1].GF-a[1].GA));
 }
-function playLeagueRound(){
-if(game.leagueRound>=game.leagueRounds.length){notify("League season completed.");return}
-let round=game.leagueRounds[game.leagueRound];
-let playerMatch=round.find(m=>m.home===game.club||m.away===game.club);
-if(playerMatch&&!playerMatch.played){playPlayerLeagueMatch(playerMatch);return}
-simulateRound(round,game.leagueTable);
-game.leagueRound++;
-save();render();notify("League round simulated.");
+function showTable(){
+ render(`<div class="card"><h2>${esc(game.league)} Table</h2>
+ <table><tr><th>#</th><th class="left">Club</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th></tr>
+ ${sortedTable(game.leagueTable).map((x,i)=>`<tr><td>${i+1}</td><td class="left">${esc(x[0])}</td><td>${x[1].P}</td><td>${x[1].W}</td><td>${x[1].D}</td><td>${x[1].L}</td><td>${x[1].GF-x[1].GA}</td><td>${x[1].PTS}</td></tr>`).join("")}
+ </table>${button("BACK","dashboard()",true)}</div>`);
 }
-function simulateRound(round,table){
-round.forEach(m=>{
-if(m.played)return;
-let sc=result();m.score=sc;m.played=true;
-updateTable(table,m.home,m.away,sc);
-});
+function showFixtures(){
+ render(`<div class="card"><h2>League Fixtures</h2>
+ ${game.rounds.map((r,i)=>`<h3>Round ${i+1}</h3>${r.map(f=>`${esc(f[0])} vs ${esc(f[1])}<br>`).join("")}`).join("")}
+ ${button("BACK","dashboard()",true)}</div>`);
 }
-function playPlayerLeagueMatch(m){
-if(game.injury>0){notify("You're injured. Rest before the match.");return}
-if(game.energy<15){notify("Too tired. Rest or train recovery.");return}
-let sc=result();
-let rating=clamp(5.5+game.ovr/25+(sc[0]-sc[1])*.35+(game.form-50)/100+rnd(-10,10)/10,4,10);
-let goals=0,assists=0;
-let attacking=["ST","LW","RW","CAM"].includes(game.pos);
-if(Math.random()<(attacking?.35:.12))goals=Math.min(rnd(1,2),m.home===game.club?sc[0]:sc[1]);
-if(Math.random()<.22)assists=Math.min(1,Math.max(0,(m.home===game.club?sc[0]:sc[1])-goals));
-m.score=sc;m.played=true;
-updateTable(game.leagueTable,m.home,m.away,sc);
-game.apps++;game.sapps++;game.goals+=goals;game.sg+=goals;game.assists+=assists;game.sa+=assists;
-game.minutes+=rnd(60,90);game.ratingSum+=rating;
-game.energy-=rnd(18,28);game.fitness-=rnd(10,18);
-game.form=clamp(game.form+(rating-6.5)*4,0,100);
-game.morale=clamp(game.morale+(sc[0]===sc[1]?1:((m.home===game.club?sc[0]>sc[1]:sc[1]>sc[0])?5:-4)),0,100);
-game.trust=clamp(game.trust+(rating>7?3:rating<5.5?-3:1),0,100);
-game.followers+=goals*150+assists*80+rnd(5,30);
-game.rep+=goals+assists;
-game.history.push(`Season ${game.season} League: ${m.home} ${sc[0]}-${sc[1]} ${m.away} · ${rating.toFixed(1)} rating · ${goals}G ${assists}A`);
-if(Math.random()<.04)game.injury=rnd(1,3);
-game.leagueRound++;
-simulateRound(game.leagueRounds[game.leagueRound-1],game.leagueTable);
-save();render();
-notify(`Match played · Rating ${rating.toFixed(1)} · Goals ${goals} · Assists ${assists}`);
+
+function training(){
+ if(game.energy<10){alert("You are too tired to train. Rest first.");return}
+ render(`<div class="card"><h2>Training Ground</h2>
+ <p>Improve your player attributes. Training uses energy.</p>
+ <div class="grid">
+ <button onclick="train('Finishing')">Finishing</button>
+ <button onclick="train('Passing')">Passing</button>
+ <button onclick="train('Pace')">Pace</button>
+ <button onclick="train('Defending')">Defending</button>
+ <button onclick="train('Dribbling')">Dribbling</button>
+ <button onclick="train('Physical')">Physical</button>
+ </div>
+ ${button("Rest + Recover","rest()")}
+ ${button("BACK","dashboard()",true)}</div>`);
 }
-function simulateUCLRound(){
-let u=game.ucl;
-if(u.phase!=="league"){notify("UCL league phase is over. Use the knockout buttons.");return}
-if(u.round>=u.fixtures.length){startUCLKnockouts();return}
-simulateRound(u.fixtures[u.round],u.table);
-u.played.push(u.round);u.round++;
-save();render();notify("Champions League round simulated.");
-}
-function startUCLKnockouts(){
-let u=game.ucl;
-if(u.phase!=="league")return;
-if(u.round<u.fixtures.length){notify("Finish all UCL league-phase rounds first.");return}
-let top=sortedTable(u.table).slice(0,4);
-u.semis=[{a:top[0].club,b:top[3].club,winner:null,score:null},{a:top[1].club,b:top[2].club,winner:null,score:null}];
-u.phase="semifinal";
-save();render();notify("UCL semifinals set: top four qualify!");
-}
-function playUCLKnockout(){
-let u=game.ucl;
-if(u.phase==="league"){startUCLKnockouts();return}
-if(u.phase==="semifinal"){
-u.semis.forEach(m=>{
-if(m.winner)return;
-let sc=result();if(sc[0]===sc[1])sc[0]++;
-m.score=sc;m.winner=sc[0]>sc[1]?m.a:m.b;
-});
-u.final={a:u.semis[0].winner,b:u.semis[1].winner,winner:null,score:null};
-u.phase="final";
-save();render();notify("UCL finalists decided!");
-return;
-}
-if(u.phase==="final"&&!u.champion){
-let sc=result();if(sc[0]===sc[1])sc[0]++;
-u.final.score=sc;u.final.winner=sc[0]>sc[1]?u.final.a:u.final.b;
-u.champion=u.final.winner;u.phase="complete";
-if(u.champion===game.club)game.awards.push("Champions League Winner · Season "+game.season);
-save();render();notify("Champions League champion: "+u.champion);
-return;
-}
-notify("Champions League completed.");
-}
-function playCupRound(){
-let c=game.cup;
-if(c.champion){notify("Domestic cup completed.");return}
-let winners=[];
-c.matches.forEach(m=>{
-if(m.winner){winners.push(m.winner);return}
-let sc=result();if(sc[0]===sc[1])sc[0]++;
-m.score=sc;m.winner=sc[0]>sc[1]?m.a:m.b;
-winners.push(m.winner);
-});
-if(winners.length===1){
-c.champion=winners[0];
-if(c.champion===game.club)game.awards.push("Domestic Cup Winner · Season "+game.season);
-}else{
-c.round++;
-c.teams=winners;
-c.matches=makeCupMatches(winners);
-}
-save();render();notify(c.champion?"Cup champion: "+c.champion:"Cup round completed. Winners advance!");
-}
-function render(){
-let s=$("screen");
-if(!game){
-if(screen!=="main"){screen="main"}
-s.innerHTML=mainMenu();return;
-}
-switch(screen){
-case"main":s.innerHTML=mainMenu();break;
-case"career":s.innerHTML=careerPage();break;
-case"league":s.innerHTML=leaguePage();break;
-case"ucl":s.innerHTML=uclPage();break;
-case"cup":s.innerHTML=cupPage();break;
-case"training":s.innerHTML=trainingPage();break;
-case"challenges":s.innerHTML=challengePage();break;
-case"save":s.innerHTML=savePage();break;
-default:s.innerHTML=mainMenu();
-}
-}
-function mainMenu(){
-return `<div class="panel"><h2>🏠 Main Menu</h2><p>Welcome to Pro Journey Soccer. Choose what you want to play.</p>
-<button class="primary" onclick="go('career')">👤 Player Career</button>
-<button onclick="go('challenges')">🎯 Challenges</button>
-<button onclick="go('ucl')">🌍 Tournaments</button>
-<button onclick="go('save')">💾 Save / Load</button>
-<button onclick="newCareerScreen()">🆕 New Career</button>
-${game?`<p class="green">Saved career: ${game.name} · ${game.club} · Season ${game.season}</p>`:"<p class='muted'>No active career. Start one to begin playing.</p>"}
-</div>
-<div class="panel"><h2>Competition Centre</h2><p>Manage your career, play fixtures, train, compete for cups, and win the Champions League.</p>
-<button onclick="go('league')">League Table</button><button onclick="go('cup')">Domestic Cup</button><button onclick="go('ucl')">Champions League</button></div>`;
-}
-function newCareerScreen(){
-screen="main";
-$("screen").innerHTML=`<div class="panel"><h2>Create Player Career</h2>
-<label>Player Name</label><input id="pname" value="Alex">
-<label>Date of Birth</label><input id="pdob" type="date" value="2009-01-01">
-<label>Position</label><select id="ppos">${positions.map(p=>`<option>${p}</option>`).join("")}</select>
-<label>League</label><select id="pleague" onchange="updateClubs()">${Object.keys(leagues).map(l=>`<option>${l}</option>`).join("")}</select>
-<label>Club</label><select id="pclub">${leagues["Premier League"].map(c=>`<option>${c}</option>`).join("")}</select>
-<button class="primary" onclick="createCareer()">Start Career</button><button onclick="go('main')">Back to Main Menu</button></div>`;
-}
-function updateClubs(){
-$("pclub").innerHTML=leagues[$("pleague").value].map(c=>`<option>${c}</option>`).join("");
-}
-function careerPage(){
-return `<div class="panel"><div class="row"><div><h2>${game.name} · ${game.club}</h2><span class="badge">${game.pos}</span><span class="badge">${game.league}</span><span class="badge">Season ${game.season}/30</span></div><b class="gold">${game.ovr} OVR</b></div>
-<div class="grid">${stat("Age",game.age)}${stat("Goals",game.goals)}${stat("Assists",game.assists)}${stat("Matches",game.apps)}</div>
-<h3>Condition</h3>${bar("Energy",game.energy)}${bar("Fitness",game.fitness)}${bar("Morale",game.morale)}${bar("Manager Trust",game.trust)}
-<h3>Player Attributes</h3><div class="grid">${stat("Pace",game.pace)}${stat("Shooting",game.shoot)}${stat("Passing",game.pass)}${stat("Dribbling",game.drib)}${stat("Defending",game.def)}${stat("Stamina",game.stamina)}</div>
-<button class="primary" onclick="playLeagueRound()">⚽ Play Next League Match</button><button onclick="go('training')">Training</button><button onclick="rest()">Rest & Recover</button><button onclick="advanceSeason()">Finish Season</button><button onclick="go('main')">Main Menu</button>
-<h3>Career Awards</h3>${game.awards.join("<br>")||"No awards yet."}</div>`;
-}
-function stat(n,v){return `<div class="stat"><span class="muted">${n}</span><b>${v}</b></div>`}
-function bar(n,v){return `<div>${n} <b>${Math.round(v)}%</b><div class="bar"><i style="width:${clamp(v,0,100)}%"></i></div></div>`}
-function leaguePage(){
-let t=sortedTable(game.leagueTable);
-return `<div class="panel"><h2>${game.league} Table</h2><p>Season ${game.season} · Round ${game.leagueRound}/${game.leagueRounds.length}</p><div style="overflow:auto"><table><tr><th>#</th><th>Club</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>GD</th><th>Pts</th></tr>${t.map((x,i)=>`<tr class="${x.club===game.club?'you':''}"><td>${i+1}</td><td>${x.club}</td><td>${x.p}</td><td>${x.w}</td><td>${x.d}</td><td>${x.l}</td><td>${x.gf}</td><td>${x.ga}</td><td>${x.gf-x.ga}</td><td>${x.pts}</td></tr>`).join("")}</table></div>
-<button class="primary" onclick="playLeagueRound()">Play / Simulate Next Round</button><p class="muted">Each round contains four fixtures. Results update the table and points. Your club's match can be played with player performance.</p></div>`;
-}
-function uclPage(){
-let u=game.ucl;
-let t=sortedTable(u.table);
-return `<div class="panel"><h2>🌍 Pro Champions League</h2><p>8 clubs · League phase: 7 rounds · Top 4 qualify for semifinals</p><span class="badge">Phase: ${u.phase}</span><span class="badge">Round: ${u.round}</span>
-<h3>League Phase Table</h3><div style="overflow:auto"><table><tr><th>#</th><th>Club</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th></tr>${t.map((x,i)=>`<tr class="${x.club===game.club?'you':''}"><td>${i+1}</td><td>${x.club}</td><td>${x.p}</td><td>${x.w}</td><td>${x.d}</td><td>${x.l}</td><td>${x.gf-x.ga}</td><td>${x.pts}</td></tr>`).join("")}</table></div>
-<h3>League Phase Fixtures</h3>${u.fixtures.map((r,i)=>`<div class="item">Round ${i+1}: ${r.map(m=>`${m.home} ${m.played?m.score.join("-"):"vs"} ${m.away}`).join(" · ")}</div>`).join("")}
-<button class="primary" onclick="simulateUCLRound()">Simulate Next UCL Round</button><button onclick="playUCLKnockout()">Progress Knockout Stage</button>
-<h3>Knockouts</h3>${u.semis.map(m=>`<div class="item">${m.a} vs ${m.b} ${m.winner?"· Winner: "+m.winner:""}</div>`).join("")}
-${u.final?`<h3>Final</h3><p>${u.final.a} vs ${u.final.b} ${u.final.winner?"· Champion: "+u.final.winner:""}</p>`:""}
-${u.champion?`<h2>🏆 Champion: ${u.champion}</h2>`:""}</div>`;
-}
-function cupPage(){
-let c=game.cup;
-return `<div class="panel"><h2>🏆 Domestic Knockout Cup</h2><p>Round ${c.round} · 8 clubs · Quarterfinals, semifinals, final</p>
-${c.matches.map(m=>`<div class="item">${m.a} vs ${m.b} ${m.score?`· ${m.score.join("-")} · Winner ${m.winner}`:"· Upcoming"}</div>`).join("")}
-<button class="primary" onclick="playCupRound()">Play Cup Round</button>
-${c.champion?`<h2>Champion: ${c.champion}</h2>`:""}
-<p class="muted">Each round plays all ties. Winners advance; eliminated clubs leave the bracket.</p></div>`;
-}
-function trainingPage(){
-let types=[["Dribbling","drib"],["Pace","pace"],["Shooting","shoot"],["Passing","pass"],["Defending","def"],["Stamina","stamina"]];
-return `<div class="panel"><h2>Training Ground</h2><p>Train an attribute by 1–3 points. Training reduces energy and fitness.</p>
-<div class="grid">${stat("Energy",game.energy)}${stat("Fitness",game.fitness)}${stat("Overall",game.ovr)}${stat("Morale",game.morale)}</div>
-${types.map(t=>`<div class="item"><div class="row"><b>${t[0]}: ${game[t[1]]}</b><button onclick="train('${t[1]}')">Train</button></div></div>`).join("")}
-<button class="green" onclick="rest()">Rest & Recover</button><h3>Training Log</h3>${game.training.slice(-10).reverse().join("<br>")}</div>`;
-}
-function train(type){
-if(game.energy<15||game.injury>0){notify("Too tired or injured to train.");return}
-let gain=rnd(1,3);game[type]=clamp(game[type]+gain,35,99);
-game.energy-=15;game.fitness-=5;game.morale=clamp(game.morale+2,0,100);
-game.training.push(type+" +"+gain+" · Season "+game.season);
-recalc();save();render();notify(type+" improved!");
+function train(skill){
+ game.energy=Math.max(0,game.energy-20);
+ game.rating=Math.min(99,game.rating+1);
+ game.morale=Math.min(100,game.morale+2);
+ addLog("Training improved "+skill+".");
+ saveCareer(false);
+ alert(skill+" training complete! OVR +1. Energy -20.");
+ training();
 }
 function rest(){
-game.energy=clamp(game.energy+35,0,100);game.fitness=clamp(game.fitness+25,0,100);
-game.morale=clamp(game.morale+5,0,100);if(game.injury>0)game.injury--;
-save();render();notify("Recovered.");
+ game.energy=100;game.morale=Math.min(100,game.morale+5);
+ addLog("Rest day. Energy recovered.");
+ dashboard();
 }
-function challengePage(){
-return `<div class="panel"><h2>🎯 Separate Challenges</h2>${challenges.map((c,i)=>`<div class="item"><b>${c[0]}</b><p>${c[2]}</p><p cl
+function stats(){
+ render(`<div class="card"><h2>Player Statistics</h2>
+ <p>Overall: ${game.rating}</p><p>Potential: ${game.potential}</p>
+ <p>Position: ${game.position}</p><p>Goals: ${game.goals}</p>
+ <p>Assists: ${game.assists}</p><p>Appearances: ${game.appearances}</p>
+ <p>Wins: ${game.wins} | Draws: ${game.draws} | Losses: ${game.losses}</p>
+ <p>Average Rating: ${(game.playerRating/Math.max(1,game.appearances)).toFixed(1)}</p>
+ <p>Trophies: ${game.trophies.join(", ")||"None yet"}</p>
+ ${button("BACK","dashboard()",true)}</div>`);
+}
+
+function playCup(){
+ if(game.cup.champion){alert("Cup completed. Champion: "+game.cup.champion);showCup();return}
+ let fixtures=game.cup.fixtures;
+ if(!fixtures.length){alert("Cup finished!");return}
+ let winners=[];
+ let report=[];
+ fixtures.forEach(f=>{
+  let [a,b]=f;
+  let [x,y]=simScore(a,b);
+  if(x===y)x++;
+  let w=x>y?a:b;
+  winners.push(w);report.push(`${a} ${x}-${y} ${b} → ${w}`);
+  if(a===game.club||b===game.club){
+   game.appearances++;
+   game.energy=Math.max(0,game.energy-15);
+   if(w===game.club){game.wins++;game.rating=Math.min(99,game.rating+1)}
+   else game.losses++;
+  }
+ });
+ game.cup.round++;
+ game.cup.fixtures=[];
+ for(let i=0;i<winners.length;i+=2)game.cup.fixtures.push([winners[i],winners[i+1]]);
+ if(winners.length===1){
+  game.cup.champion=winners[0];
+  if(winners[0]===game.club){game.trophies.push("Domestic Cup");addLog("You won the Domestic Cup!")}
+ }
+ saveCareer(false);
+ render(`<div class="card"><h2>Domestic Cup Round ${game.cup.round}</h2>
+ <div class="log">${report.map(esc).join("<br>")}</div>
+ <p>${game.cup.champion?"Champion: "+esc(game.cup.champion):"Winners advance to the next round."}</p>
+ ${button("CONTINUE CUP","showCup()")}
+ ${button("CAREER HUB","dashboard()",true)}</div>`);
+}
+function showCup(){
+ render(`<div class="card"><h2>Domestic Cup</h2>
+ <p>Knockout competition. Each round is simulated and winners advance.</p>
+ <p>Round: ${game.cup.round+1} / 3</p>
+ <p>${game.cup.champion?"Champion: "+esc(game.cup.champion):"Next fixtures: "+game.cup.fixtures.map(f=>f.join(" vs ")).join(" • ")}</p>
+ <button onclick="playCup()" ${game.cup.champion?"disabled":""}>PLAY CUP ROUND</button>
+ ${button("BACK","dashboard()",true)}</div>`);
+}
+
+function initUCLTable(){
+ game.ucl.table={};
+ game.ucl.teams.forEach(t=>game.ucl.table[t]={P:0,W:0,D:0,L:0,GF:0,GA:0,PTS:0});
+}
+function showUCLInfo(){
+ render(`<div class="card"><h2>Champions League</h2>
+ <p>Start a career to play a simulated European competition.</p>
+ ${button("BACK","home()",true)}</div>`);
+}
+function showUCL(){
+ if(!game.ucl.table||!Object.keys(game.ucl.table).length)initUCLTable();
+ render(`<div class="card"><h2>Champions League</h2>
+ <p>Round ${game.ucl.round+1} of 7 • Top 4 advance to semifinals.</p>
+ <p>Teams: ${game.ucl.teams.join(", ")}</p>
+ <button onclick="playUCL()">PLAY NEXT UCL ROUND</button>
+ <button class="secondary" onclick="showUCLTable()">UCL TABLE</button>
+ <button class="secondary" onclick="playUCLKnockout()">PLAY KNOCKOUTS</button>
+ ${button("BACK","dashboard()",true)}
+ </div>`);
+}
+function playUCL(){
+ if(game.ucl.round>=7){alert("League phase complete. Top four qualify for semifinals.");showUCL();return}
+ let fixtures=game.ucl.schedule[game.ucl.round];
+ fixtures.forEach(f=>{
+  let [x,y]=simScore(f[0],f[1]);
+  recordResult(game.ucl.table,f[0],f[1],x,y);
+ });
+ game.ucl.round++;
+ saveCareer(false);
+ addLog("Champions League round "+game.ucl.round+" completed.");
+ showUCL();
+}
+function showUCLTable(){
+ render(`<div class="card"><h2>UCL League Phase</h2>
+ <table><tr><th>#</th><th class="left">Club</th><th>P</th><th>W</th><th>D</th><th>L</th><th>Pts</th></tr>
+ ${sortedTable(game.ucl.table).map((x,i)=>`<tr><td>${i+1}</td><td class="left">${esc(x[0])}</td><td>${x[1].P}</td><td>${x[1].W}</td><td>${x[1].D}</td><td>${x[1].L}</td><td>${x[1].PTS}</td></tr>`).join("")}
+ </table>${button("BACK","showUCL()",true)}</div>`);
+}
+function playUCLKnockout(){
+ if(game.ucl.round<7){alert("Finish all 7 league-phase rounds first.");return}
+ if(game.ucl.champion){alert("UCL Champion: "+game.ucl.champion);showUCL();return}
+ if(!game.ucl.knockouts){
+  let top=sortedTable(game.ucl.table).slice(0,4).map(x=>x[0]);
+  game.ucl.knockouts=[[top[0],top[3]],[top[1],top[2]]];
+  let winners=[];
+  game.ucl.knockouts.forEach(f=>{
+   let [x,y]=simScore(f[0],f[1]);if(x===y)x++;
+   winners.push(x>y?f[0]:f[1]);
+  });
+  game.ucl.knockouts=[[winners[0],winners[1]]];
+  let [x,y]=simScore(winners[0],winners[1]);if(x===y)x++;
+  game.ucl.champion=x>y?winners[0]:winners[1];
+  if(game.ucl.champion===game.club){game.trophies.push("Champions League");addLog("You won the Champions League!")}
+  saveCareer(false);
+  render(`<div class="card"><h2>UCL Knockouts</h2>
+  <p>Semifinals and final simulated.</p>
+  <div class="log">Champion: ${esc(game.ucl.champion)}</div>
+  ${button("BACK","showUCL()")}</div>`);
+ }else showUCL();
+}
+
+function showLeagues(){
+ render(`<div class="card"><h2>Available Leagues</h2>
+ ${Object.keys(LEAGUES).map(l=>`<h3>${esc(l)}</h3><p>${LEAGUES[l].join(" • ")}</p>`).join("")}
+ ${button("BACK","home()",true)}</div>`);
+}
+function showChallenges(){
+ render(`<div class="card"><h2>Career Challenges</h2>
+ <p>Complete career objectives to build your legacy.</p>
+ <button onclick="challenge('Golden Boot','Score 20 career goals')">Golden Boot: 20 Goals</button>
+ <button onclick="challenge('Playmaker','Record 15 assists')">Playmaker: 15 Assists</button>
+ <button onclick="challenge('Champion','Win a league title')">Champion: Win League</button>
+ ${button("BACK","home()",true)}</div>`);
+}
+function challenge(title,desc){
+ if(!game){alert("Create a career first.");newCareer();return}
+ let done=title==="Golden Boot"?game.goals>=20:title==="Playmaker"?game.assists>=15:game.trophies.some(t=>t.includes("League"));
+ alert(title+" Challenge: "+desc+"\nStatus: "+(done?"COMPLETED":"IN PROGRESS"));
+ dashboard();
+}
+
+function advanceSeason(){
+ if(game.season>=30){alert("You completed the 30-season career!");return}
+ if(game.round<7){if(!confirm("League still has rounds left. Simulate the remaining rounds and finish the season?"))return;
+  while(game.round<7)playLeagueQuiet();
+ }
+ let position=sortedTable(game.leagueTable).findIndex(x=>x[0]===game.club)+1;
+ addLog("Season finished in position "+position+".");
+ game.history.push({season:game.season,club:game.club,position,goals:game.goals,assists:game.assists,rating:game.rating});
+ game.season++;game.age++;game.energy=100;game.morale=75;
+ game.round=0;initTable(game);
+ game.cup=makeCup();game.ucl=makeUCL();
+ addLog("Season "+game.season+" begins.");
+ saveCareer(false);dashboard();
+}
+function playLeagueQuiet(){
+ let fixtures=game.rounds[game.round];
+ fixtures.forEach(f=>{
+  let [x,y]=simScore(f[0],f[1]);recordResult(game.leagueTable,f[0],f[1],x,y);
+ });
+ game.round++;
+}
+
+function saveCareer(show=true){
+ if(!game){alert("No career to save.");return}
+ try{localStorage.setItem("pjs_career_save",JSON.stringify(game));if(show)alert("Career saved on this device!")}
+ catch(e){alert("Save failed. Your browser may block local storage.")}
+}
+function loadCareer(){
+ try{
+  let s=localStorage.getItem("pjs_career_save");
+  if(!s){alert("No saved career found on this device.");return}
+  game=JSON.parse(s);
+  dashboard();
+ }catch(e){alert("
