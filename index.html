@@ -3,699 +3,397 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pro Journey Soccer</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pro Journey Soccer 6.0</title>
 <style>
-:root {
-  --gold:#e5b43c;
-  --bg:#080b10;
-  --panel:#131923;
-  --panel2:#1c2531;
-  --text:#f4f4f4;
-  --muted:#9ba7b6;
-  --green:#45d483;
-  --red:#ff5d69;
-}
-* {box-sizing:border-box}
-body {
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,Helvetica,sans-serif;
-}
-button,input,select {font:inherit}
-button {
-  cursor:pointer;
-  border:0;
-  border-radius:10px;
-  padding:13px 16px;
-  background:var(--gold);
-  color:#101010;
-  font-weight:800;
-}
-button:disabled {opacity:.45;cursor:not-allowed}
-button.secondary {
-  background:var(--panel2);
-  color:white;
-  border:1px solid #344052;
-}
-button.danger {background:#55252b;color:#fff}
-input,select {
-  width:100%;
-  padding:12px;
-  margin:7px 0 14px;
-  border-radius:9px;
-  background:#0b111a;
-  color:white;
-  border:1px solid #364355;
-}
-label {font-size:13px;color:var(--muted)}
-h1,h2,h3 {margin-top:0}
-h2 {font-size:21px}
-h3 {font-size:16px}
-small,.muted {color:var(--muted)}
-.gold {color:var(--gold)}
-.green {color:var(--green)}
-.red {color:var(--red)}
-header {
-  background:#10151d;
-  border-bottom:1px solid #283241;
-  padding:15px;
-  position:sticky;
-  top:0;
-  z-index:5;
-}
-.header-inner {
-  max-width:1100px;
-  margin:auto;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-}
-.brand {font-size:21px;font-weight:900}
-.brand span {color:var(--gold)}
-#topStatus {font-size:12px;color:var(--muted);text-align:right}
-main {max-width:1100px;margin:auto;padding:18px}
-.screen {display:none}
-.screen.active {display:block}
-.card {
-  background:var(--panel);
-  border:1px solid #293443;
-  border-radius:15px;
-  padding:17px;
-  margin-bottom:15px;
-}
-.hero {
-  padding:28px 20px;
-  text-align:center;
-  background:linear-gradient(135deg,#171d28,#090d13);
-  border:1px solid #453a21;
-  border-radius:18px;
-  margin-bottom:18px;
-}
-.hero h1 {font-size:32px;margin-bottom:8px}
-.hero p {color:var(--muted)}
-.gold-line {height:3px;background:var(--gold);width:60px;margin:15px auto}
-.grid {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
-}
-.stat {
-  background:#0c121a;
-  border-radius:11px;
-  padding:14px;
-}
-.stat strong {display:block;font-size:22px;margin-top:8px}
-.stat span {color:var(--muted);font-size:12px}
-.row {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-}
-.actions {display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
-.actions button {flex:1;min-width:120px}
-.nav {
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:7px;
-  margin-bottom:16px;
-}
-.nav button {
-  padding:11px 5px;
-  font-size:12px;
-  background:#18212d;
-  color:#dce4ef;
-  border:1px solid #2a3748;
-}
-.nav button.active {background:var(--gold);color:#111}
-.progress {
-  height:9px;background:#273140;border-radius:8px;overflow:hidden;
-  margin:8px 0 12px;
-}
-.progress div {height:100%;background:var(--gold)}
-.feed-post {
-  background:#0d141e;
-  border:1px solid #2c3746;
-  padding:14px;
-  border-radius:12px;
-  margin:10px 0;
-}
-.feed-post p {line-height:1.5}
-table {width:100%;border-collapse:collapse;font-size:12px}
-td,th {padding:10px 5px;border-bottom:1px solid #293443;text-align:left}
-th {color:var(--gold)}
-.notice {
-  padding:13px;border-radius:10px;
-  background:#172b24;border:1px solid #285541;
-  margin:10px 0;
-}
-.warning {
-  padding:13px;border-radius:10px;
-  background:#33251b;border:1px solid #684a28;
-  margin:10px 0;
-}
-footer {text-align:center;padding:25px;color:#687586;font-size:12px}
-@media(min-width:700px) {
-  .grid {grid-template-columns:repeat(4,minmax(0,1fr))}
-  .nav {grid-template-columns:repeat(8,minmax(0,1fr))}
-}
+*{box-sizing:border-box}
+body{margin:0;background:#07101b;color:#edf4ff;font-family:Arial,sans-serif}
+header{background:linear-gradient(120deg,#173653,#07101b);padding:20px;border-bottom:1px solid #29445e}
+h1{color:#ffc84a;margin:0;font-size:24px}
+header p{color:#a5bbd2;font-size:13px}
+nav{display:flex;gap:7px;overflow-x:auto;padding:10px;background:#101c2b;position:sticky;top:0;z-index:5}
+button{background:#243c56;color:white;border:1px solid #3d5874;border-radius:9px;padding:11px;font-weight:bold;cursor:pointer;margin:3px}
+button:hover{filter:brightness(1.2)}
+.primary{background:#ffc84a;color:#111;border-color:#ffc84a}
+.green{background:#17583e}
+.red{background:#602c3a}
+.wrap{max-width:1000px;margin:auto;padding:14px}
+.panel{background:#132235;border:1px solid #294057;border-radius:14px;padding:16px;margin:12px 0}
+h2{margin-top:0;color:#ffc84a}
+h3{color:#8bc6ff}
+p{line-height:1.5}
+.muted{color:#9bb0c7;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.stat{background:#1d3147;border-radius:10px;padding:12px}
+.stat b{display:block;font-size:23px;margin-top:5px}
+input,select,textarea{width:100%;padding:11px;margin:6px 0;background:#0b1725;color:white;border:1px solid #3d5874;border-radius:8px}
+label{color:#a5bbd2;font-size:12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.bar{height:8px;background:#293c51;border-radius:8px;overflow:hidden;margin:8px 0 15px}
+.bar i{display:block;height:100%;background:#3de0a0}
+table{width:100%;border-collapse:collapse;font-size:12px}
+td,th{padding:8px 5px;border-bottom:1px solid #2a3e53;text-align:center}
+th{color:#ffc84a}
+td:nth-child(2),th:nth-child(2){text-align:left}
+.you{background:#254538}
+.item{padding:12px 0;border-bottom:1px solid #2a3e53}
+.badge{background:#263e58;padding:5px 8px;border-radius:6px;font-size:11px}
+#notice{display:none;background:#184733;padding:12px;border-radius:9px}
+footer{text-align:center;padding:20px;color:#7389a1;font-size:12px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
-
 <body>
-
 <header>
-  <div class="header-inner">
-    <div class="brand">PRO <span>JOURNEY</span> ⚽</div>
-    <div id="topStatus">FOOTBALL CAREER SIMULATOR</div>
-  </div>
+<div class="row"><div><h1>⚽ PRO JOURNEY SOCCER</h1><p>Career Football Simulator · Tournament Edition</p></div><span class="badge">VERSION 6.0</span></div>
 </header>
 
-<main>
+<nav>
+<button onclick="go('main')">🏠 Main Menu</button>
+<button onclick="go('career')">👤 Player Career</button>
+<button onclick="go('league')">📊 League</button>
+<button onclick="go('ucl')">🌍 Champions League</button>
+<button onclick="go('cup')">🏆 Domestic Cup</button>
+<button onclick="go('training')">🏋 Training</button>
+<button onclick="go('challenges')">🎯 Challenges</button>
+<button onclick="go('save')">💾 Save</button>
+</nav>
 
-<!-- START SCREEN -->
-
-<section id="startScreen" class="screen active">
-
-  <div class="hero">
-    <h1>YOUR JOURNEY.<br><span class="gold">YOUR LEGACY.</span></h1>
-    <div class="gold-line"></div>
-    <p>From academy prospect to football legend.</p>
-    <p>Build your career. Earn your place. Make history.</p>
-  </div>
-
-  <div class="card">
-    <h2>Create Your Player</h2>
-
-    <label for="playerName">Player Name</label>
-    <input id="playerName" maxlength="24" placeholder="Enter your football name">
-
-    <label for="playerAge">Starting Age</label>
-    <select id="playerAge">
-      <option value="16">16 years old</option>
-      <option value="17">17 years old</option>
-      <option value="18">18 years old</option>
-    </select>
-
-    <label for="playerPosition">Position</label>
-    <select id="playerPosition">
-      <option value="ST">Striker (ST)</option>
-      <option value="RW">Right Winger (RW)</option>
-      <option value="LW">Left Winger (LW)</option>
-      <option value="CAM">Attacking Midfielder (CAM)</option>
-      <option value="CM">Central Midfielder (CM)</option>
-      <option value="CDM">Defensive Midfielder (CDM)</option>
-      <option value="RB">Right Back (RB)</option>
-      <option value="LB">Left Back (LB)</option>
-      <option value="CB">Centre Back (CB)</option>
-    </select>
-
-    <label for="playerNation">Nationality</label>
-    <select id="playerNation">
-      <option>Portugal</option>
-      <option>England</option>
-      <option>France</option>
-      <option>Brazil</option>
-      <option>Argentina</option>
-      <option>Spain</option>
-      <option>Germany</option>
-      <option>Italy</option>
-      <option>Netherlands</option>
-      <option>United States</option>
-    </select>
-
-    <label for="playerStyle">Play Style</label>
-    <select id="playerStyle">
-      <option value="balanced">Balanced Player</option>
-      <option value="attacker">Attacking Superstar</option>
-      <option value="playmaker">Creative Playmaker</option>
-      <option value="defender">Defensive Specialist</option>
-      <option value="speed">Speed Demon</option>
-    </select>
-
-    <button id="startBtn" style="width:100%;font-size:18px">
-      START CAREER ⚽
-    </button>
-
-    <p class="muted" style="text-align:center;font-size:12px">
-      Create your player and begin your football journey.
-    </p>
-  </div>
-
-  <div class="card">
-    <h3>Career Features</h3>
-    <p>⚽ Simulated professional matches</p>
-    <p>🏆 Leagues, cups, awards and trophies</p>
-    <p>💰 Salaries, contracts and transfer offers</p>
-    <p>📱 Social media, fans and reputation</p>
-    <p>📈 Training, player growth and career history</p>
-  </div>
-
-</section>
-
-<!-- CAREER SCREEN -->
-
-<section id="careerScreen" class="screen">
-
-  <div class="hero">
-    <h1 id="welcomeTitle">Welcome, Player</h1>
-    <p id="careerSubtitle">Your football journey starts now.</p>
-    <div class="gold-line"></div>
-    <div class="row">
-      <span id="clubLabel">Academy FC</span>
-      <span class="gold" id="overallLabel">OVR 65</span>
-    </div>
-  </div>
-
-  <div class="nav">
-    <button data-tab="dashboard" class="active">Dashboard</button>
-    <button data-tab="matches">Matches</button>
-    <button data-tab="training">Training</button>
-    <button data-tab="transfers">Transfers</button>
-    <button data-tab="social">Social</button>
-    <button data-tab="league">League</button>
-    <button data-tab="awards">Awards</button>
-    <button data-tab="profile">Profile</button>
-  </div>
-
-  <div id="dashboard" class="tab">
-
-    <div class="grid">
-      <div class="stat"><span>Market Value</span><strong id="marketValue">€50K</strong></div>
-      <div class="stat"><span>Weekly Salary</span><strong id="salary">€250</strong></div>
-      <div class="stat"><span>Career Goals</span><strong id="careerGoals">0</strong></div>
-      <div class="stat"><span>Career Assists</span><strong id="careerAssists">0</strong></div>
-    </div>
-
-    <div class="card">
-      <div class="row">
-        <h2>Next Fixture</h2>
-        <span class="gold" id="fixtureRound">Round 1</span>
-      </div>
-      <h3 id="fixtureText">Academy FC vs City FC</h3>
-      <p id="fixtureInfo" class="muted">League match</p>
-      <button id="playMatchBtn" style="width:100%">PLAY MATCH</button>
-    </div>
-
-    <div class="card">
-      <h2>Manager Status</h2>
-      <div class="row"><span>Manager Trust</span><strong id="trustLabel">50%</strong></div>
-      <div class="progress"><div id="trustBar" style="width:50%"></div></div>
-      <p id="managerMessage">Prove yourself in training and matches.</p>
-    </div>
-
-    <div class="card">
-      <h2>Season Statistics</h2>
-      <div class="grid">
-        <div class="stat"><span>Appearances</span><strong id="apps">0</strong></div>
-        <div class="stat"><span>Goals</span><strong id="goals">0</strong></div>
-        <div class="stat"><span>Assists</span><strong id="assists">0</strong></div>
-        <div class="stat"><span>Average Rating</span><strong id="avgRating">0.0</strong></div>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>Career Actions</h2>
-      <div class="actions">
-        <button id="dashboardTraining" class="secondary">Train</button>
-        <button id="dashboardSocial" class="secondary">Social Media</button>
-        <button id="dashboardTransfer" class="secondary">Transfer Market</button>
-      </div>
-    </div>
-
-  </div>
-
-  <div id="matches" class="tab" style="display:none">
-    <div class="card">
-      <h2>Match Center</h2>
-      <p>Make your decisions before the match and see how your career unfolds.</p>
-
-      <label>Match Approach</label>
-      <select id="matchApproach">
-        <option value="balanced">Balanced</option>
-        <option value="attack">Attack aggressively</option>
-        <option value="safe">Play safe</option>
-        <option value="creative">Create chances</option>
-      </select>
-
-      <label>Minutes Requested</label>
-      <select id="matchMinutes">
-        <option value="30">30 minutes</option>
-        <option value="60">60 minutes</option>
-        <option value="90" selected>90 minutes</option>
-      </select>
-
-      <button id="matchCenterPlay" style="width:100%">PLAY NEXT MATCH</button>
-    </div>
-
-    <div id="matchResult"></div>
-
-    <div class="card">
-      <h2>Match History</h2>
-      <div id="matchHistory">No matches played yet.</div>
-    </div>
-  </div>
-
-  <div id="training" class="tab" style="display:none">
-    <div class="card">
-      <h2>Training Ground</h2>
-      <p>Improve your abilities and earn the manager's trust.</p>
-      <div class="grid" id="attributeGrid"></div>
-    </div>
-
-    <div class="card">
-      <h2>Choose Training</h2>
-      <button class="trainingBtn" data-train="pace" style="width:100%;margin-bottom:8px">⚡ Pace & Sprint Training</button>
-      <button class="trainingBtn" data-train="shooting" style="width:100%;margin-bottom:8px">🎯 Shooting Training</button>
-      <button class="trainingBtn" data-train="passing" style="width:100%;margin-bottom:8px">🧠 Passing & Vision</button>
-      <button class="trainingBtn" data-train="defending" style="width:100%;margin-bottom:8px">🛡 Defensive Training</button>
-      <button class="trainingBtn" data-train="physical" style="width:100%;margin-bottom:8px">💪 Physical Training</button>
-      <button class="trainingBtn" data-train="recovery" style="width:100%;margin-bottom:8px">🛌 Recovery</button>
-      <p class="muted">Training costs energy. Recovery restores it.</p>
-    </div>
-  </div>
-
-  <div id="transfers" class="tab" style="display:none">
-    <div class="card">
-      <h2>Transfer Market</h2>
-      <p id="transferStatus">Your agent is looking for opportunities.</p>
-      <button id="generateOffers" style="width:100%">REQUEST CLUB OFFERS</button>
-      <div id="offersList"></div>
-    </div>
-
-    <div class="card">
-      <h2>Your Contract</h2>
-      <p id="contractInfo">Academy contract</p>
-      <button id="renewContract" class="secondary" style="width:100%">REQUEST CONTRACT RENEWAL</button>
-    </div>
-  </div>
-
-  <div id="social" class="tab" style="display:none">
-    <div class="card">
-      <h2>Player Social Media</h2>
-      <div class="grid">
-        <div class="stat"><span>Followers</span><strong id="followers">250</strong></div>
-        <div class="stat"><span>Reputation</span><strong id="reputation">10</strong></div>
-      </div>
-      <p id="socialMessage">Your football journey is beginning.</p>
-    </div>
-
-    <div class="card">
-      <h2>Post to Your Feed</h2>
-      <select id="postType">
-        <option value="training">Training update</option>
-        <option value="match">Matchday post</option>
-        <option value="humble">Thank the fans</option>
-        <option value="confident">Confident statement</option>
-        <option value="club">Club appreciation</option>
-      </select>
-      <button id="makePost" style="width:100%">PUBLISH POST</button>
-    </div>
-
-    <div class="card">
-      <h2>Social Feed</h2>
-      <div id="socialFeed"></div>
-    </div>
-  </div>
-
-  <div id="league" class="tab" style="display:none">
-    <div class="card">
-      <h2>League Table</h2>
-      <p id="leagueName">National League</p>
-      <div style="overflow-x:auto">
-        <table>
-          <thead>
-            <tr><th>#</th><th>Club</th><th>P</th><th>W</th><th>D</th><th>L</th><th>Pts</th></tr>
-          </thead>
-          <tbody id="leagueTable"></tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-
-  <div id="awards" class="tab" style="display:none">
-    <div class="card">
-      <h2>Awards Cabinet</h2>
-      <div id="awardList">No awards yet. Keep playing!</div>
-    </div>
-    <div class="card">
-      <h2>Season Progress</h2>
-      <p id="seasonProgress">0 / 20 matches completed</p>
-      <button id="endSeasonBtn" class="secondary" style="width:100%">END SEASON & START NEXT</button>
-    </div>
-    <div id="seasonSummary"></div>
-  </div>
-
-  <div id="profile" class="tab" style="display:none">
-    <div class="card">
-      <h2>Player Profile</h2>
-      <div id="profileDetails"></div>
-    </div>
-    <div class="card">
-      <h2>Player Attributes</h2>
-      <div id="profileAttributes"></div>
-    </div>
-    <div class="card">
-      <h2>Career History</h2>
-      <div id="careerHistory"></div>
-    </div>
-    <div class="card">
-      <h2>Save Game</h2>
-      <p>Career progress saves in this browser automatically.</p>
-      <button id="saveBtn" style="width:100%">SAVE CAREER</button>
-      <button id="newCareerBtn" class="danger" style="width:100%;margin-top:10px">START NEW CAREER</button>
-    </div>
-  </div>
-
-</section>
-
-<div id="toast" class="notice" style="display:none"></div>
-
+<main class="wrap">
+<div id="notice"></div>
+<div id="screen"></div>
 </main>
-
-<footer>PRO JOURNEY SOCCER • YOUR CAREER. YOUR STORY.</footer>
+<footer>Pro Journey Soccer · Fictional football world · Offline save</footer>
 
 <script>
 "use strict";
+const $=id=>document.getElementById(id);
+const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const pick=a=>a[rnd(0,a.length-1)];
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 
-/* ---------------- GAME DATA ---------------- */
-
-const CLUBS = [
-  "Academy FC","Northbridge United","London Athletic",
-  "Royal Madrid","Paris Elite","Munich FC",
-  "Manchester Red","Catalonia FC","Turin United",
-  "Amsterdam Stars","Lisbon Sporting","Milan City"
+const leagues={
+"Premier League":["Manchester City","Arsenal","Liverpool","Manchester United","Chelsea","Newcastle","Tottenham","Aston Villa"],
+"La Liga":["Real Madrid","Barcelona","Atletico Madrid","Sevilla","Valencia","Real Sociedad","Villarreal","Girona"],
+"Bundesliga":["Bayern Munich","Dortmund","Leverkusen","Leipzig","Frankfurt","Stuttgart","Freiburg","Wolfsburg"],
+"Serie A":["Inter","AC Milan","Juventus","Napoli","Roma","Lazio","Atalanta","Fiorentina"],
+"Ligue 1":["PSG","Marseille","Monaco","Lyon","Lille","Nice","Rennes","Lens"],
+"Primeira Liga":["Benfica","Porto","Sporting CP","Braga","Guimaraes","Boavista","Rio Ave","Farense"],
+"Eredivisie":["Ajax","PSV","Feyenoord","AZ Alkmaar","Twente","Utrecht","Heerenveen","Sparta"],
+"Super League X":["Titan FC","Royal United","Metro Stars","Blue Phoenix","Red Wolves","Ocean City","Galaxy 99","Iron Lions"]
+};
+const positions=["ST","LW","RW","CAM","CM","CDM","LB","RB","CB","GK"];
+const challenges=[
+["Relegation Rescue","Red Wolves","Keep your club in the top division"],
+["Wonderkid Breakthrough","Ajax","Reach 80 overall"],
+["Champions League Underdog","Braga","Win the Champions League"],
+["Golden Boot","PSG","Score 25 league goals"],
+["World Journey","Farense","Transfer to a major European club"]
 ];
 
-const OPPONENTS = [
-  "City FC","United Athletic","Royal Sporting",
-  "Northbridge FC","Capital United","Westbridge",
-  "Kings FC","Olympic Madrid","Blue Stars",
-  "Riverside FC","Dynamo City","Phoenix Athletic"
-];
+let game=null,screen="main";
 
-const $ = id => document.getElementById(id);
-
-let game = null;
-
-/* ---------------- UTILITIES ---------------- */
-
-function rand(min,max) {
-  return Math.floor(Math.random()*(max-min+1))+min;
+function notify(t){
+$("notice").textContent=t;
+$("notice").style.display="block";
+setTimeout(()=>$("notice").style.display="none",3500);
 }
-
-function chance(percent) {
-  return Math.random()*100 < percent;
+function go(where){screen=where;render()}
+function ageOf(dob){
+let d=new Date(dob+"T12:00:00"),n=new Date();
+return n.getFullYear()-d.getFullYear()-((n.getMonth()<d.getMonth()||(n.getMonth()===d.getMonth()&&n.getDate()<d.getDate()))?1:0);
 }
-
-function clamp(value,min,max) {
-  return Math.max(min,Math.min(max,value));
+function createCareer(){
+let name=$("pname").value.trim()||"Alex";
+let dob=$("pdob").value||"2009-01-01";
+let league=$("pleague").value,club=$("pclub").value,pos=$("ppos").value;
+let age=ageOf(dob);
+if(age<15||age>35){notify("Player must be 15–35 years old.");return}
+game={
+name,dob,age,league,club,pos,season:1,maxSeasons:30,
+ovr:68,potential:92,pace:70,shoot:66,pass:65,drib:68,def:45,stamina:70,
+energy:100,fitness:100,morale:75,trust:55,form:50,
+goals:0,assists:0,apps:0,minutes:0,
+sg:0,sa:0,sapps:0,ratingSum:0,
+money:5000,salary:2500,followers:1200,rep:10,
+contract:3,injury:0,history:[],awards:[],social:[],
+training:[],challenge:null,challengeWins:[],
+leagueTable:[],leagueRounds:[],leagueRound:0,
+cup:{round:0,teams:[],matches:[],champion:null},
+ucl:{phase:"league",round:0,teams:[],table:[],fixtures:[],played:[],semis:[],final:null,champion:null},
+seasonOver:false,lastEvent:"Welcome to professional football!"
+};
+setupCompetitions();
+recalc();
+save();
+go("career");
+notify("Career started!");
 }
-
-function money(value) {
-  if(value >= 1000000) return "€"+(value/1000000).toFixed(2)+"M";
-  if(value >= 1000) return "€"+(value/1000).toFixed(0)+"K";
-  return "€"+Math.round(value);
+function recalc(){
+if(!game)return;
+game.ovr=Math.round((game.pace+game.shoot+game.pass+game.drib+game.def+game.stamina)/6);
 }
-
-function escapeHTML(str) {
-  return String(str).replace(/[&<>"']/g, c => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",
-    '"':"&quot;","'":"&#39;"
-  }[c]));
+function tableFor(teams){
+return teams.map(club=>({club,p:0,w:0,d:0,l:0,gf:0,ga:0,pts:0}));
 }
-
-function toast(message) {
-  $("toast").textContent = message;
-  $("toast").style.display = "block";
-  setTimeout(() => {
-    $("toast").style.display = "none";
-  },3500);
+function schedule(teams){
+let arr=[...teams],rounds=[];
+for(let r=0;r<arr.length-1;r++){
+let matches=[];
+for(let i=0;i<arr.length/2;i++){
+let home=arr[i],away=arr[arr.length-1-i];
+if((r+i)%2)[home,away]=[away,home];
+matches.push({home,away,played:false,score:null});
 }
-
-function avg(arr) {
-  if(!arr.length) return 0;
-  return arr.reduce((a,b)=>a+b,0)/arr.length;
+rounds.push(matches);
+arr.splice(1,0,arr.pop());
 }
-
-/* ---------------- NEW CAREER ---------------- */
-
-function createCareer() {
-  const name = $("playerName").value.trim() || "Alex";
-  const age = Number($("playerAge").value);
-  const pos = $("playerPosition").value;
-  const nation = $("playerNation").value;
-  const style = $("playerStyle").value;
-
-  const club = "Academy FC";
-
-  let base = 63;
-
-  if(style === "attacker") base += 2;
-  if(style === "playmaker") base += 2;
-  if(style === "defender" && ["CB","RB","LB","CDM"].includes(pos)) base += 3;
-  if(style === "speed") base += 2;
-
-  game = {
-    name,age,pos,nation,style,
-    club,
-    season:1,
-    week:1,
-    contract:3,
-    salary:250,
-    value:50000,
-    overall:base,
-    energy:100,
-    morale:70,
-    form:50,
-    trust:40,
-    reputation:10,
-    followers:250,
-    stats:{apps:0,goals:0,assists:0,rating:0,minutes:0},
-    seasonStats:{apps:0,goals:0,assists:0,rating:0,minutes:0},
-    ratings:[],
-    goalsBySeason:[],
-    assistsBySeason:[],
-    history:[],
-    awards:[],
-    posts:[],
-    offers:[],
-    league:[],
-    lastMatch:null,
-    injury:0,
-    matchesPlayed:0,
-    matchLimit:20,
-    lastFixture:OPPONENTS[0],
-    trophies:0
-  };
-
-  game.attributes = {
-    pace:base+rand(0,5),
-    shooting:base+rand(-3,4),
-    passing:base+rand(-2,5),
-    defending:base+rand(-6,4),
-    physical:base+rand(-2,5),
-    dribbling:base+rand(0,5)
-  };
-
-  if(pos === "RB" || pos === "LB") {
-    game.attributes.pace += 4;
-    game.attributes.defending += 3;
-  }
-
-  if(pos === "ST") {
-    game.attributes.shooting += 5;
-  }
-
-  if(pos === "CAM" || pos === "CM") {
-    game.attributes.passing += 5;
-  }
-
-  if(pos === "CB") {
-    game.attributes.defending += 7;
-    game.attributes.physical += 4;
-  }
-
-  Object.keys(game.attributes).forEach(k => {
-    game.attributes[k] = clamp(game.attributes[k],35,95);
-  });
-
-  game.overall = calculateOverall();
-
-  game.league = [
-    {name:game.club,p:0,w:0,d:0,l:0,pts:0},
-    ...OPPONENTS.slice(0,9).map(name=>({name,p:0,w:0,d:0,l:0,pts:0}))
-  ];
-
-  game.history.push("Season 1: Joined "+club+" as a "+age+"-year-old prospect.");
-
-  saveGame();
-  showCareer();
+return rounds;
 }
+function setupCompetitions(){
+let teams=leagues[game.league];
+game.leagueTable=tableFor(teams);
+game.leagueRounds=schedule(teams);
+game.leagueRound=0;
 
-/* ---------------- START BUTTON FIX ---------------- */
+// 8-team UCL league phase: each team plays every other team once.
+game.ucl.teams=Object.keys(leagues).flatMap(l=>leagues[l]).sort(()=>Math.random()-.5).slice(0,8);
+game.ucl.table=tableFor(game.ucl.teams);
+game.ucl.fixtures=schedule(game.ucl.teams);
+game.ucl.played=[];
+game.ucl.round=0;
+game.ucl.phase="league";
+game.ucl.semis=[];
+game.ucl.final=null;
+game.ucl.champion=null;
 
-function start() {
-  try {
-    createCareer();
-  } catch(error) {
-    console.error("Career start error:",error);
-    alert("Career could not start. Please refresh the page and try again.");
-  }
+// Eight-team domestic knockout cup.
+game.cup.teams=[...teams].sort(()=>Math.random()-.5);
+game.cup.round=1;
+game.cup.matches=makeCupMatches(game.cup.teams);
+game.cup.champion=null;
 }
-
-$("startBtn").addEventListener("click",start);
-
-/* ---------------- NAVIGATION ---------------- */
-
-function showCareer() {
-  $("startScreen").classList.remove("active");
-  $("careerScreen").classList.add("active");
-  renderAll();
-  showTab("dashboard");
+function makeCupMatches(teams){
+let matches=[];
+for(let i=0;i<teams.length;i+=2){
+matches.push({a:teams[i],b:teams[i+1],played:false,winner:null,score:null});
 }
-
-function showTab(tabName) {
-  document.querySelectorAll(".tab").forEach(tab => {
-    tab.style.display = "none";
-  });
-
-  const target = $(tabName);
-  if(target) target.style.display = "block";
-
-  document.querySelectorAll(".nav button").forEach(btn => {
-    btn.classList.toggle("active",btn.dataset.tab === tabName);
-  });
-
-  renderAll();
+return matches;
 }
-
-document.querySelectorAll(".nav button").forEach(btn => {
-  btn.addEventListener("click",() => showTab(btn.dataset.tab));
+function result(){
+let a=rnd(0,4),b=rnd(0,4);
+if(a===b&&Math.random()<.5)a++;
+return [a,b];
+}
+function updateTable(table,a,b,score){
+let x=table.find(t=>t.club===a),y=table.find(t=>t.club===b);
+if(!x||!y)return;
+x.p++;y.p++;x.gf+=score[0];x.ga+=score[1];y.gf+=score[1];y.ga+=score[0];
+if(score[0]>score[1]){x.w++;y.l++;x.pts+=3}
+else if(score[0]<score[1]){y.w++;x.l++;y.pts+=3}
+else{x.d++;y.d++;x.pts++;y.pts++}
+}
+function sortedTable(table){
+return [...table].sort((a,b)=>b.pts-a.pts||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf);
+}
+function playLeagueRound(){
+if(game.leagueRound>=game.leagueRounds.length){notify("League season completed.");return}
+let round=game.leagueRounds[game.leagueRound];
+let playerMatch=round.find(m=>m.home===game.club||m.away===game.club);
+if(playerMatch&&!playerMatch.played){playPlayerLeagueMatch(playerMatch);return}
+simulateRound(round,game.leagueTable);
+game.leagueRound++;
+save();render();notify("League round simulated.");
+}
+function simulateRound(round,table){
+round.forEach(m=>{
+if(m.played)return;
+let sc=result();m.score=sc;m.played=true;
+updateTable(table,m.home,m.away,sc);
 });
-
-$("dashboardTraining").addEventListener("click",()=>showTab("training"));
-$("dashboardSocial").addEventListener("click",()=>showTab("social"));
-$("dashboardTransfer").addEventListener("click",()=>showTab("transfers"));
-
-/* ---------------- PLAYER RATING ---------------- */
-
-function calculateOverall() {
-  if(!game) return 0;
-
-  let a = game.attributes;
-
-  let value;
-
-  if(game.pos === "ST") {
-    value = a.shooting*.32+a.pace*.2+a.dribbling*.2+a.physical*.12+a.passing*.16;
-  } else if(game.pos === "CB") {
-    value = a.defending*.35+a.physical*.25+a.pace*.15+a.passing*.15+a.dribbling*.1;
-  } else if(["RB","LB"].includes(game.pos)) {
-    value = a.pace*.25+a.defending*.25+a.passing*.2+a.physical*.15+a.dribbling*.15;
-  } else {
-    value = a.pas
+}
+function playPlayerLeagueMatch(m){
+if(game.injury>0){notify("You're injured. Rest before the match.");return}
+if(game.energy<15){notify("Too tired. Rest or train recovery.");return}
+let sc=result();
+let rating=clamp(5.5+game.ovr/25+(sc[0]-sc[1])*.35+(game.form-50)/100+rnd(-10,10)/10,4,10);
+let goals=0,assists=0;
+let attacking=["ST","LW","RW","CAM"].includes(game.pos);
+if(Math.random()<(attacking?.35:.12))goals=Math.min(rnd(1,2),m.home===game.club?sc[0]:sc[1]);
+if(Math.random()<.22)assists=Math.min(1,Math.max(0,(m.home===game.club?sc[0]:sc[1])-goals));
+m.score=sc;m.played=true;
+updateTable(game.leagueTable,m.home,m.away,sc);
+game.apps++;game.sapps++;game.goals+=goals;game.sg+=goals;game.assists+=assists;game.sa+=assists;
+game.minutes+=rnd(60,90);game.ratingSum+=rating;
+game.energy-=rnd(18,28);game.fitness-=rnd(10,18);
+game.form=clamp(game.form+(rating-6.5)*4,0,100);
+game.morale=clamp(game.morale+(sc[0]===sc[1]?1:((m.home===game.club?sc[0]>sc[1]:sc[1]>sc[0])?5:-4)),0,100);
+game.trust=clamp(game.trust+(rating>7?3:rating<5.5?-3:1),0,100);
+game.followers+=goals*150+assists*80+rnd(5,30);
+game.rep+=goals+assists;
+game.history.push(`Season ${game.season} League: ${m.home} ${sc[0]}-${sc[1]} ${m.away} · ${rating.toFixed(1)} rating · ${goals}G ${assists}A`);
+if(Math.random()<.04)game.injury=rnd(1,3);
+game.leagueRound++;
+simulateRound(game.leagueRounds[game.leagueRound-1],game.leagueTable);
+save();render();
+notify(`Match played · Rating ${rating.toFixed(1)} · Goals ${goals} · Assists ${assists}`);
+}
+function simulateUCLRound(){
+let u=game.ucl;
+if(u.phase!=="league"){notify("UCL league phase is over. Use the knockout buttons.");return}
+if(u.round>=u.fixtures.length){startUCLKnockouts();return}
+simulateRound(u.fixtures[u.round],u.table);
+u.played.push(u.round);u.round++;
+save();render();notify("Champions League round simulated.");
+}
+function startUCLKnockouts(){
+let u=game.ucl;
+if(u.phase!=="league")return;
+if(u.round<u.fixtures.length){notify("Finish all UCL league-phase rounds first.");return}
+let top=sortedTable(u.table).slice(0,4);
+u.semis=[{a:top[0].club,b:top[3].club,winner:null,score:null},{a:top[1].club,b:top[2].club,winner:null,score:null}];
+u.phase="semifinal";
+save();render();notify("UCL semifinals set: top four qualify!");
+}
+function playUCLKnockout(){
+let u=game.ucl;
+if(u.phase==="league"){startUCLKnockouts();return}
+if(u.phase==="semifinal"){
+u.semis.forEach(m=>{
+if(m.winner)return;
+let sc=result();if(sc[0]===sc[1])sc[0]++;
+m.score=sc;m.winner=sc[0]>sc[1]?m.a:m.b;
+});
+u.final={a:u.semis[0].winner,b:u.semis[1].winner,winner:null,score:null};
+u.phase="final";
+save();render();notify("UCL finalists decided!");
+return;
+}
+if(u.phase==="final"&&!u.champion){
+let sc=result();if(sc[0]===sc[1])sc[0]++;
+u.final.score=sc;u.final.winner=sc[0]>sc[1]?u.final.a:u.final.b;
+u.champion=u.final.winner;u.phase="complete";
+if(u.champion===game.club)game.awards.push("Champions League Winner · Season "+game.season);
+save();render();notify("Champions League champion: "+u.champion);
+return;
+}
+notify("Champions League completed.");
+}
+function playCupRound(){
+let c=game.cup;
+if(c.champion){notify("Domestic cup completed.");return}
+let winners=[];
+c.matches.forEach(m=>{
+if(m.winner){winners.push(m.winner);return}
+let sc=result();if(sc[0]===sc[1])sc[0]++;
+m.score=sc;m.winner=sc[0]>sc[1]?m.a:m.b;
+winners.push(m.winner);
+});
+if(winners.length===1){
+c.champion=winners[0];
+if(c.champion===game.club)game.awards.push("Domestic Cup Winner · Season "+game.season);
+}else{
+c.round++;
+c.teams=winners;
+c.matches=makeCupMatches(winners);
+}
+save();render();notify(c.champion?"Cup champion: "+c.champion:"Cup round completed. Winners advance!");
+}
+function render(){
+let s=$("screen");
+if(!game){
+if(screen!=="main"){screen="main"}
+s.innerHTML=mainMenu();return;
+}
+switch(screen){
+case"main":s.innerHTML=mainMenu();break;
+case"career":s.innerHTML=careerPage();break;
+case"league":s.innerHTML=leaguePage();break;
+case"ucl":s.innerHTML=uclPage();break;
+case"cup":s.innerHTML=cupPage();break;
+case"training":s.innerHTML=trainingPage();break;
+case"challenges":s.innerHTML=challengePage();break;
+case"save":s.innerHTML=savePage();break;
+default:s.innerHTML=mainMenu();
+}
+}
+function mainMenu(){
+return `<div class="panel"><h2>🏠 Main Menu</h2><p>Welcome to Pro Journey Soccer. Choose what you want to play.</p>
+<button class="primary" onclick="go('career')">👤 Player Career</button>
+<button onclick="go('challenges')">🎯 Challenges</button>
+<button onclick="go('ucl')">🌍 Tournaments</button>
+<button onclick="go('save')">💾 Save / Load</button>
+<button onclick="newCareerScreen()">🆕 New Career</button>
+${game?`<p class="green">Saved career: ${game.name} · ${game.club} · Season ${game.season}</p>`:"<p class='muted'>No active career. Start one to begin playing.</p>"}
+</div>
+<div class="panel"><h2>Competition Centre</h2><p>Manage your career, play fixtures, train, compete for cups, and win the Champions League.</p>
+<button onclick="go('league')">League Table</button><button onclick="go('cup')">Domestic Cup</button><button onclick="go('ucl')">Champions League</button></div>`;
+}
+function newCareerScreen(){
+screen="main";
+$("screen").innerHTML=`<div class="panel"><h2>Create Player Career</h2>
+<label>Player Name</label><input id="pname" value="Alex">
+<label>Date of Birth</label><input id="pdob" type="date" value="2009-01-01">
+<label>Position</label><select id="ppos">${positions.map(p=>`<option>${p}</option>`).join("")}</select>
+<label>League</label><select id="pleague" onchange="updateClubs()">${Object.keys(leagues).map(l=>`<option>${l}</option>`).join("")}</select>
+<label>Club</label><select id="pclub">${leagues["Premier League"].map(c=>`<option>${c}</option>`).join("")}</select>
+<button class="primary" onclick="createCareer()">Start Career</button><button onclick="go('main')">Back to Main Menu</button></div>`;
+}
+function updateClubs(){
+$("pclub").innerHTML=leagues[$("pleague").value].map(c=>`<option>${c}</option>`).join("");
+}
+function careerPage(){
+return `<div class="panel"><div class="row"><div><h2>${game.name} · ${game.club}</h2><span class="badge">${game.pos}</span><span class="badge">${game.league}</span><span class="badge">Season ${game.season}/30</span></div><b class="gold">${game.ovr} OVR</b></div>
+<div class="grid">${stat("Age",game.age)}${stat("Goals",game.goals)}${stat("Assists",game.assists)}${stat("Matches",game.apps)}</div>
+<h3>Condition</h3>${bar("Energy",game.energy)}${bar("Fitness",game.fitness)}${bar("Morale",game.morale)}${bar("Manager Trust",game.trust)}
+<h3>Player Attributes</h3><div class="grid">${stat("Pace",game.pace)}${stat("Shooting",game.shoot)}${stat("Passing",game.pass)}${stat("Dribbling",game.drib)}${stat("Defending",game.def)}${stat("Stamina",game.stamina)}</div>
+<button class="primary" onclick="playLeagueRound()">⚽ Play Next League Match</button><button onclick="go('training')">Training</button><button onclick="rest()">Rest & Recover</button><button onclick="advanceSeason()">Finish Season</button><button onclick="go('main')">Main Menu</button>
+<h3>Career Awards</h3>${game.awards.join("<br>")||"No awards yet."}</div>`;
+}
+function stat(n,v){return `<div class="stat"><span class="muted">${n}</span><b>${v}</b></div>`}
+function bar(n,v){return `<div>${n} <b>${Math.round(v)}%</b><div class="bar"><i style="width:${clamp(v,0,100)}%"></i></div></div>`}
+function leaguePage(){
+let t=sortedTable(game.leagueTable);
+return `<div class="panel"><h2>${game.league} Table</h2><p>Season ${game.season} · Round ${game.leagueRound}/${game.leagueRounds.length}</p><div style="overflow:auto"><table><tr><th>#</th><th>Club</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>GD</th><th>Pts</th></tr>${t.map((x,i)=>`<tr class="${x.club===game.club?'you':''}"><td>${i+1}</td><td>${x.club}</td><td>${x.p}</td><td>${x.w}</td><td>${x.d}</td><td>${x.l}</td><td>${x.gf}</td><td>${x.ga}</td><td>${x.gf-x.ga}</td><td>${x.pts}</td></tr>`).join("")}</table></div>
+<button class="primary" onclick="playLeagueRound()">Play / Simulate Next Round</button><p class="muted">Each round contains four fixtures. Results update the table and points. Your club's match can be played with player performance.</p></div>`;
+}
+function uclPage(){
+let u=game.ucl;
+let t=sortedTable(u.table);
+return `<div class="panel"><h2>🌍 Pro Champions League</h2><p>8 clubs · League phase: 7 rounds · Top 4 qualify for semifinals</p><span class="badge">Phase: ${u.phase}</span><span class="badge">Round: ${u.round}</span>
+<h3>League Phase Table</h3><div style="overflow:auto"><table><tr><th>#</th><th>Club</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th></tr>${t.map((x,i)=>`<tr class="${x.club===game.club?'you':''}"><td>${i+1}</td><td>${x.club}</td><td>${x.p}</td><td>${x.w}</td><td>${x.d}</td><td>${x.l}</td><td>${x.gf-x.ga}</td><td>${x.pts}</td></tr>`).join("")}</table></div>
+<h3>League Phase Fixtures</h3>${u.fixtures.map((r,i)=>`<div class="item">Round ${i+1}: ${r.map(m=>`${m.home} ${m.played?m.score.join("-"):"vs"} ${m.away}`).join(" · ")}</div>`).join("")}
+<button class="primary" onclick="simulateUCLRound()">Simulate Next UCL Round</button><button onclick="playUCLKnockout()">Progress Knockout Stage</button>
+<h3>Knockouts</h3>${u.semis.map(m=>`<div class="item">${m.a} vs ${m.b} ${m.winner?"· Winner: "+m.winner:""}</div>`).join("")}
+${u.final?`<h3>Final</h3><p>${u.final.a} vs ${u.final.b} ${u.final.winner?"· Champion: "+u.final.winner:""}</p>`:""}
+${u.champion?`<h2>🏆 Champion: ${u.champion}</h2>`:""}</div>`;
+}
+function cupPage(){
+let c=game.cup;
+return `<div class="panel"><h2>🏆 Domestic Knockout Cup</h2><p>Round ${c.round} · 8 clubs · Quarterfinals, semifinals, final</p>
+${c.matches.map(m=>`<div class="item">${m.a} vs ${m.b} ${m.score?`· ${m.score.join("-")} · Winner ${m.winner}`:"· Upcoming"}</div>`).join("")}
+<button class="primary" onclick="playCupRound()">Play Cup Round</button>
+${c.champion?`<h2>Champion: ${c.champion}</h2>`:""}
+<p class="muted">Each round plays all ties. Winners advance; eliminated clubs leave the bracket.</p></div>`;
+}
+function trainingPage(){
+let types=[["Dribbling","drib"],["Pace","pace"],["Shooting","shoot"],["Passing","pass"],["Defending","def"],["Stamina","stamina"]];
+return `<div class="panel"><h2>Training Ground</h2><p>Train an attribute by 1–3 points. Training reduces energy and fitness.</p>
+<div class="grid">${stat("Energy",game.energy)}${stat("Fitness",game.fitness)}${stat("Overall",game.ovr)}${stat("Morale",game.morale)}</div>
+${types.map(t=>`<div class="item"><div class="row"><b>${t[0]}: ${game[t[1]]}</b><button onclick="train('${t[1]}')">Train</button></div></div>`).join("")}
+<button class="green" onclick="rest()">Rest & Recover</button><h3>Training Log</h3>${game.training.slice(-10).reverse().join("<br>")}</div>`;
+}
+function train(type){
+if(game.energy<15||game.injury>0){notify("Too tired or injured to train.");return}
+let gain=rnd(1,3);game[type]=clamp(game[type]+gain,35,99);
+game.energy-=15;game.fitness-=5;game.morale=clamp(game.morale+2,0,100);
+game.training.push(type+" +"+gain+" · Season "+game.season);
+recalc();save();render();notify(type+" improved!");
+}
+function rest(){
+game.energy=clamp(game.energy+35,0,100);game.fitness=clamp(game.fitness+25,0,100);
+game.morale=clamp(game.morale+5,0,100);if(game.injury>0)game.injury--;
+save();render();notify("Recovered.");
+}
+function challengePage(){
+return `<div class="panel"><h2>🎯 Separate Challenges</h2>${challenges.map((c,i)=>`<div class="item"><b>${c[0]}</b><p>${c[2]}</p><p cl
